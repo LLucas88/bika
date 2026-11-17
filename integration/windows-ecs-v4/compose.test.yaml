@@ -1,0 +1,45 @@
+name: bi-v4-ingress-isolated
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: bi_v4_disposable
+      POSTGRES_PASSWORD: disposable-v4-admin-only
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U postgres -d bi_v4_disposable']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  tests:
+    build:
+      context: .
+      dockerfile: Dockerfile.test
+      args:
+        TEST_BASE: ${V4_TEST_BASE:-python:3.12-slim}
+    environment:
+      V4_TEST_ADMIN_DSN: postgresql://postgres:disposable-v4-admin-only@postgres/bi_v4_disposable
+      V4_TEST_RUNTIME_DSN: postgresql://bi_v4_ingress:disposable-v4-runtime-only@postgres/bi_v4_disposable
+      V4_MIGRATION_URL: postgresql+psycopg://postgres:disposable-v4-admin-only@postgres/bi_v4_disposable
+      V4_INGRESS_DSN: postgresql://bi_v4_ingress:disposable-v4-runtime-only@postgres/bi_v4_disposable
+      V4_STAGING_DIR: /tmp/v4-raw
+      V4_HTTPS_TEST: '1'
+    volumes:
+      - caddy_test_data:/caddy-data:ro
+      - type: bind
+        source: D:/HuaweiMoveData/Users/ExampleUser/Desktop/自动采集-20261013-110248-演示品牌丙.xlsx
+        target: /input/sample.xlsx
+        read_only: true
+    depends_on:
+      postgres: {condition: service_healthy}
+      caddy: {condition: service_started}
+  caddy:
+    image: caddy:2-alpine
+    volumes:
+      - ./Caddyfile.test:/etc/caddy/Caddyfile:ro
+      - caddy_test_data:/data
+    networks:
+      default:
+        aliases: [ingest.test]
+volumes:
+  caddy_test_data:

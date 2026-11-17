@@ -1,0 +1,73 @@
+# V3.0 生产部署拓扑【模板，不是可直接运行的项目】
+# Codex P0 必须生成/构建这些 Web/API/Worker 镜像，并完善 healthchecks/secret 管理。
+# 正式 PostgreSQL 推荐独立托管数据库，绝不在该模板中暴露公网 DB 端口。
+services:
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      BI_DOMAIN: ${BI_DOMAIN:?configure_domain}
+    volumes:
+      - ../caddy/Caddyfile.template:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - web
+      - api
+    networks: [private]
+  web:
+    image: ${BI_IMAGE_REGISTRY:?set_registry}/web:${BI_IMAGE_TAG:?set_tag}
+    restart: unless-stopped
+    environment:
+      INTERNAL_API_URL: http://api:8000
+      INTERNAL_PLATFORM_API_URL: http://platform-api:8000
+      OIDC_ISSUER_URL: ${OIDC_ISSUER_URL:?configure_oidc}
+    networks: [private]
+  api:
+    image: ${BI_IMAGE_REGISTRY:?set_registry}/api:${BI_IMAGE_TAG:?set_tag}
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: ${BI_API_DATABASE_URL:?configure_secret}
+      REDIS_URL: ${REDIS_URL:?configure_redis}
+      OIDC_ISSUER_URL: ${OIDC_ISSUER_URL:?configure_oidc}
+    networks: [private]
+  platform-api:
+    image: ${BI_IMAGE_REGISTRY:?set_registry}/platform-api:${BI_IMAGE_TAG:?set_tag}
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: ${BI_PLATFORM_DATABASE_URL:?configure_secret}
+      REDIS_URL: ${REDIS_URL:?configure_redis}
+      OIDC_ISSUER_URL: ${OIDC_ISSUER_URL:?configure_oidc}
+    # no exposed/public port; Next.js BFF must relay verified platform user claims
+    networks: [private]
+  scheduler:
+    image: ${BI_IMAGE_REGISTRY:?set_registry}/scheduler:${BI_IMAGE_TAG:?set_tag}
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: ${BI_SCHEDULER_DATABASE_URL:?configure_secret}
+      REDIS_URL: ${REDIS_URL:?configure_redis}
+    networks: [private]
+  sync-worker:
+    image: ${BI_IMAGE_REGISTRY:?set_registry}/sync-worker:${BI_IMAGE_TAG:?set_tag}
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: ${BI_SYNC_DATABASE_URL:?configure_secret}
+      REDIS_URL: ${REDIS_URL:?configure_redis}
+      SECRET_MANAGER_CONFIG: ${SECRET_MANAGER_CONFIG:?configure_secret_manager}
+    networks: [private]
+  export-worker:
+    image: ${BI_IMAGE_REGISTRY:?set_registry}/export-worker:${BI_IMAGE_TAG:?set_tag}
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: ${BI_EXPORT_DATABASE_URL:?configure_secret}
+      REDIS_URL: ${REDIS_URL:?configure_redis}
+    networks: [private]
+volumes:
+  caddy_data: {}
+  caddy_config: {}
+networks:
+  private:
+    driver: bridge

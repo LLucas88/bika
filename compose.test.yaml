@@ -1,0 +1,39 @@
+name: bi-v3-test
+services:
+  redis:
+    image: redis:7-alpine
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: bi_v3_test
+      POSTGRES_PASSWORD: disposable-test-only
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U postgres -d bi_v3_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  tests:
+    build:
+      context: .
+      dockerfile: infra/python.Dockerfile
+      target: test
+    environment:
+      ADMIN_DSN: postgresql://postgres:disposable-test-only@postgres/bi_v3_test
+      MIGRATION_DATABASE_URL: postgresql+psycopg://bi_migrator:migration-test-only@postgres/bi_v3_test
+      MIGRATOR_PASSWORD: migration-test-only
+      BI_API_PASSWORD: api-test-only
+      BI_PLATFORM_ADMIN_PASSWORD: platform-test-only
+      BI_SYNC_WORKER_PASSWORD: sync-test-only
+      BI_EXPORT_WORKER_PASSWORD: export-test-only
+      BI_CONNECTOR_ADMIN_PASSWORD: connector-test-only
+      BI_IDENTITY_PASSWORD: identity-test-only
+      BI_PROVISIONER_PASSWORD: provisioner-test-only
+      BI_SCHEDULER_PASSWORD: scheduler-test-only
+      BI_MONITOR_PASSWORD: monitor-test-only
+      TEST_API_DSN: postgresql://bi_api_login:api-test-only@postgres/bi_v3_test
+      TEST_DATABASE_HOST: postgres
+      REDIS_URL: redis://redis:6379/5
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_started}

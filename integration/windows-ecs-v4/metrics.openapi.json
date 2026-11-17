@@ -1,0 +1,414 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CRM brand daily isolated API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/v1/bi/tenants/{tenant_id}/crm-brand-day/query": {
+      "post": {
+        "summary": "Query",
+        "operationId": "query_v1_bi_tenants__tenant_id__crm_brand_day_query_post",
+        "security": [
+          {
+            "APIKeyCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "tenant_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Tenant Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Query"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "DailyRow": {
+        "properties": {
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          },
+          "values": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "enum": [
+                "净G",
+                "订单量",
+                "当天入会人数",
+                "当天入会下单人数",
+                "当天入会权益订单量",
+                "当天入会开卡礼订单量",
+                "当天入会特价菜订单量",
+                "当天入会会员日订单量",
+                "非当天入会权益订单量",
+                "非当天入会开卡礼订单量",
+                "非当天入会特价菜订单量",
+                "非当天入会会员日订单量",
+                "当天入会权益下单人数",
+                "非当天入会权益下单人数",
+                "当天入会净客单",
+                "非当天入会净客单",
+                "当天会员净客单",
+                "非会员客单价",
+                "CRM门店客单",
+                "会员订单占比",
+                "会员净G占比",
+                "会员月活"
+              ]
+            },
+            "type": "object",
+            "title": "Values"
+          },
+          "batch_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Batch Id"
+          },
+          "captured_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Captured At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "day",
+          "values",
+          "batch_id",
+          "captured_at"
+        ],
+        "title": "DailyRow"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Query": {
+        "properties": {
+          "brand_id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,20}$",
+            "title": "Brand Id"
+          },
+          "date_from": {
+            "type": "string",
+            "format": "date",
+            "title": "Date From"
+          },
+          "date_to": {
+            "type": "string",
+            "format": "date",
+            "title": "Date To"
+          },
+          "metrics": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "净G",
+                "订单量",
+                "当天入会人数",
+                "当天入会下单人数",
+                "当天入会权益订单量",
+                "当天入会开卡礼订单量",
+                "当天入会特价菜订单量",
+                "当天入会会员日订单量",
+                "非当天入会权益订单量",
+                "非当天入会开卡礼订单量",
+                "非当天入会特价菜订单量",
+                "非当天入会会员日订单量",
+                "当天入会权益下单人数",
+                "非当天入会权益下单人数",
+                "当天入会净客单",
+                "非当天入会净客单",
+                "当天会员净客单",
+                "非会员客单价",
+                "CRM门店客单",
+                "会员订单占比",
+                "会员净G占比",
+                "会员月活"
+              ]
+            },
+            "type": "array",
+            "maxItems": 22,
+            "minItems": 1,
+            "title": "Metrics"
+          },
+          "version": {
+            "type": "integer",
+            "const": 1,
+            "title": "Version",
+            "default": 1
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "brand_id",
+          "date_from",
+          "date_to",
+          "metrics"
+        ],
+        "title": "Query"
+      },
+      "Result": {
+        "properties": {
+          "test_only": {
+            "type": "boolean",
+            "const": true,
+            "title": "Test Only",
+            "default": true
+          },
+          "publication": {
+            "type": "string",
+            "const": "isolated_only",
+            "title": "Publication",
+            "default": "isolated_only"
+          },
+          "grain": {
+            "type": "string",
+            "const": "brand_day",
+            "title": "Grain",
+            "default": "brand_day"
+          },
+          "metric_version": {
+            "type": "integer",
+            "const": 1,
+            "title": "Metric Version",
+            "default": 1
+          },
+          "mapping_version": {
+            "type": "string",
+            "const": "crm-brand-day-v1",
+            "title": "Mapping Version",
+            "default": "crm-brand-day-v1"
+          },
+          "timezone": {
+            "type": "string",
+            "const": "Asia/Shanghai",
+            "title": "Timezone",
+            "default": "Asia/Shanghai"
+          },
+          "brand_id": {
+            "type": "string",
+            "title": "Brand Id"
+          },
+          "date_from": {
+            "type": "string",
+            "format": "date",
+            "title": "Date From"
+          },
+          "date_to_exclusive": {
+            "type": "string",
+            "format": "date",
+            "title": "Date To Exclusive"
+          },
+          "source_of_truth": {
+            "type": "string",
+            "const": "CRM-品牌近60天日维度",
+            "title": "Source Of Truth",
+            "default": "CRM-品牌近60天日维度"
+          },
+          "source_warning": {
+            "type": "string",
+            "const": "date_filter_refresh_unconfirmed_90_day_test_sample",
+            "title": "Source Warning",
+            "default": "date_filter_refresh_unconfirmed_90_day_test_sample"
+          },
+          "numeric_encoding": {
+            "type": "string",
+            "const": "decimal_string",
+            "title": "Numeric Encoding",
+            "default": "decimal_string"
+          },
+          "units": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "enum": [
+                "净G",
+                "订单量",
+                "当天入会人数",
+                "当天入会下单人数",
+                "当天入会权益订单量",
+                "当天入会开卡礼订单量",
+                "当天入会特价菜订单量",
+                "当天入会会员日订单量",
+                "非当天入会权益订单量",
+                "非当天入会开卡礼订单量",
+                "非当天入会特价菜订单量",
+                "非当天入会会员日订单量",
+                "当天入会权益下单人数",
+                "非当天入会权益下单人数",
+                "当天入会净客单",
+                "非当天入会净客单",
+                "当天会员净客单",
+                "非会员客单价",
+                "CRM门店客单",
+                "会员订单占比",
+                "会员净G占比",
+                "会员月活"
+              ]
+            },
+            "type": "object",
+            "title": "Units"
+          },
+          "data_as_of": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data As Of"
+          },
+          "freshness": {
+            "type": "string",
+            "enum": [
+              "stale",
+              "recent",
+              "unknown"
+            ],
+            "title": "Freshness"
+          },
+          "data_status": {
+            "type": "string",
+            "enum": [
+              "has_data",
+              "no_data"
+            ],
+            "title": "Data Status"
+          },
+          "missing_days": {
+            "type": "integer",
+            "title": "Missing Days"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/DailyRow"
+            },
+            "type": "array",
+            "title": "Rows"
+          }
+        },
+        "type": "object",
+        "required": [
+          "brand_id",
+          "date_from",
+          "date_to_exclusive",
+          "units",
+          "data_as_of",
+          "freshness",
+          "data_status",
+          "missing_days",
+          "rows"
+        ],
+        "title": "Result"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    },
+    "securitySchemes": {
+      "APIKeyCookie": {
+        "type": "apiKey",
+        "description": "Operator-issued short-lived isolated test session; not a collector token or production login",
+        "in": "cookie",
+        "name": "__Host-bi_v4_test"
+      }
+    }
+  }
+}

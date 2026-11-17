@@ -1,0 +1,10 @@
+services:
+  tests:
+    image: bi-p6-monitor-tests:latest
+    volumes:
+      - D:/BI开发:/workspace:ro
+      - type: bind
+        source: D:/HuaweiMoveData/Users/ExampleUser/Desktop/自动采集-20261013-110248-演示品牌丙.xlsx
+        target: /input/sample.xlsx
+        read_only: true
+    command: [sh, -c, "python scripts/migrate.py && python -m pytest tests/integration/test_crm_oidc_bridge.py tests/integration/test_p1_security.py -q -p no:cacheprovider"]

@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>源平台授权与采集状态</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;color:#183049;background:#f3f6fa}*{box-sizing:border-box}body{margin:0}main{max-width:780px;margin:40px auto;padding:0 20px 40px}.tag{font-size:13px;color:#526a83;letter-spacing:.04em}h1{font-size:30px;margin:12px 0}p{line-height:1.7}.muted{color:#5f7185;font-size:14px}.card{background:#fff;border:1px solid #dce4ed;border-radius:14px;padding:24px;margin-top:22px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.label{font-size:13px;color:#5f7185;margin-bottom:7px}.value{font-size:17px;font-weight:600;line-height:1.6}#task{padding-top:18px;margin-top:18px;border-top:1px solid #e8edf4}summary{font-size:18px;font-weight:650;cursor:pointer;min-height:30px}label{display:block;font-size:14px;margin:18px 0 8px}input{width:100%;padding:12px;border:1px solid #b7c6d6;border-radius:7px;font-size:16px;outline-color:#276bd2}.row{display:flex;gap:10px;align-items:center}.row input{min-width:0;flex:1}button,.link{border-radius:7px;padding:12px 16px;font-size:14px;text-decoration:none;cursor:pointer;border:1px solid #b7c6d6;background:white;color:#183049}button:disabled{opacity:.55;cursor:wait}.primary{background:#2466c7;border-color:#2466c7;color:white;width:100%;margin-top:20px;font-size:16px}.secondary{white-space:nowrap}#message{margin:14px 0 0;padding:12px 14px;background:#edf4ff;border-radius:8px;line-height:1.7}#message:empty{display:none}.error{color:#9e2a20!important;background:#fff0ed!important}footer{display:flex;gap:12px;margin-top:24px;align-items:center;flex-wrap:wrap}#retry{margin-top:12px}a{color:#1d62bf}small{line-height:1.6} @media(max-width:520px){main{margin-top:24px}.card{padding:18px}.grid{grid-template-columns:1fr}h1{font-size:25px}}
+</style></head><body><main>
+<div class="tag">演示品牌丙 · 隔离采集</div><h1>源平台授权与采集状态</h1>
+<p class="muted">服务器会每天自动采集。源平台登录失效时，在这里重新授权即可。</p>
+<section class="card" aria-label="采集状态"><div class="grid"><div><div class="label">源平台授权</div><div id="connection" class="value">正在读取…</div></div><div><div class="label">最近成功入库</div><div id="latest" class="value">正在读取…</div></div></div><div id="task">正在检查当前任务…</div></section>
+<details class="card" id="authorization"><summary>更新源平台登录</summary><p class="muted">使用轩辕的“外包登录”账号。只需填写表单，验证、保存和补采会自动完成。</p>
+<form id="form" autocomplete="off" novalidate><label for="account">源平台账号</label><input id="account" type="text" maxlength="128" placeholder="手机 / 邮箱 / 用户名" autocomplete="off" required>
+<label for="password">源平台密码</label><input id="password" type="password" maxlength="256" autocomplete="off" required>
+<label for="code">短信验证码</label><div class="row"><input id="code" inputmode="numeric" type="text" pattern="[0-9]{4,8}" maxlength="8" autocomplete="one-time-code" placeholder="收到短信后填写"><button id="sms" type="button" class="secondary">发送验证码</button></div>
+<button id="login" class="primary" type="submit" disabled>登录并开始采集</button><p class="muted"><small>账号密码和验证码仅用于本次登录，不保存到配置或日志。已授权的登录态加密保存在服务器。</small></p></form>
+</details>
+<div id="message" role="status" aria-live="polite"></div><button id="retry" hidden>继续验证已保存的授权</button>
+<footer><a class="link" href="/auth/oidc/start">查看数据库数据量</a><button id="refresh">刷新状态</button><span class="muted">全部时间为北京时间</span></footer>
+</main><script>
+const $=id=>document.getElementById(id),known={
+ OPERATOR_REQUIRED:'当前账号没有管理权限。',CSRF_DENIED:'页面状态已失效，请重新打开本入口。',INVALID_INPUT:'请检查账号、密码或验证码的填写格式。',
+ BUSY:'正在处理上一项操作，请稍候。',COLLECTION_ACTIVE:'服务器正在采集，请等待完成后再更新授权。',
+ SMS_COOLDOWN:'请等待倒计时结束，再申请验证码。',SMS_DAILY_LIMIT:'今天申请验证码的次数已达到上限，请明天再试。',REQUEST_ALREADY_HANDLED:'这次请求已经处理，请先检查短信，不要重复发送。',
+ SOURCE_CREDENTIALS_REJECTED:'源平台未接受账号或密码，请核对后重新申请验证码。',SOURCE_CODE_REJECTED:'短信验证码不正确或已过期，请核对后重试。',SOURCE_RATE_LIMIT:'源平台暂时限制了请求频率，请稍后再试。',
+ SOURCE_EXTRA_VERIFICATION:'源平台要求额外的安全验证或账号处理，请告知管理员这个提示。',SOURCE_REQUEST_NOT_CONFIRMED:'未能确认源平台是否接受请求。请先检查短信，避免重复发送。',SOURCE_CONFIG_NOT_READY:'源平台登录服务尚未就绪，请稍后重试。',
+ SOURCE_UNAVAILABLE:'源平台连接暂时失败，请稍后重试。',BRAND_NOT_READY:'授权已加密暂存，但品牌报表暂未就绪。可点击“继续验证”，无需重新输入密码。',LOGIN_REQUIRED:'源平台登录未生效或已过期，请重新授权。',CLOUD_CHUNK_FAILED:'有工作表未通过完整性检查，系统将按计划补采。',SOURCE_QUERY_PERMISSION_DENIED:'源平台报表查询权限被拒绝，需要源平台管理员恢复权限；重新登录不能修复该报表权限。',CANDIDATE_EXPIRED:'暂存授权已过期，请重新登录。',SESSION_EXPIRED:'本次验证码登录窗口已过期，请重新申请。',STATUS_UNAVAILABLE:'暂时无法读取状态，请稍后刷新。'};
+let state=null,requestBusy=false,smsUntil=0,stageSeen='';
+const message=(text,error=false)=>{$('message').textContent=text;$('message').classList.toggle('error',error);};
+const time=value=>value?new Date(value).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false}):'暂无';
+function render(s){state=s;const f=s.flow||{},c=s.collection||{},a=s.auth||{},l=s.latest,last=s.last_success||(l?.status==='succeeded'?l:null);
+ if(f.stage==='sms_sent')smsUntil=Math.max(smsUntil,Date.parse(f.at)+60000);
+ $('connection').textContent=a.requires_login?'需要重新授权':a.saved_at?'已授权 · '+time(a.saved_at):'尚未完成授权';
+ $('latest').textContent=last?time(last.captured_at)+(s.counts?' · '+s.counts.tables+' 张表，'+s.counts.rows.toLocaleString()+' 行':''):'等待新批次入库';
+ $('task').textContent=c.status==='collecting'?'正在自动采集：'+(c.completed_chunks||0)+' / '+(c.total_chunks||8)+' 个分段':c.status==='exported'?(l?.status==='succeeded'&&Date.parse(l.captured_at)===Date.parse(c.completed_at)?'采集和入库均已完成。':'采集已完成，正在等待上传和入库。'):a.saved_at&&Date.parse(a.saved_at)>Date.parse(c.checked_at||0)?'授权已保存，补采即将自动开始。':c.status==='blocked'?'当前采集未完成：'+(known[c.source_error_code]||known[c.error_code]||'请查看采集记录，等待系统补采。'):'等待下一次自动采集。';
+ if(a.requires_login||!a.saved_at||['sms_sent','preparing_sms','authenticating'].includes(f.stage))$('authorization').open=true;
+ $('login').disabled=requestBusy||f.busy||f.stage!=='sms_sent';
+ $('sms').disabled=requestBusy||f.busy||Date.now()<smsUntil||c.status==='collecting';
+ $('account').disabled=f.busy; $('password').disabled=f.busy;
+ $('retry').hidden=!(s.candidate_available&&f.stage==='failed');$('retry').disabled=requestBusy||f.busy||c.status==='collecting';
+ const signature=f.stage+':'+f.code+':'+f.at;
+ if(signature!==stageSeen){stageSeen=signature;
+  if(f.stage==='sms_sent'){message(f.code?(known[f.code]||'请检查验证码。'):'源平台已确认验证码发送请求，请查看短信并填写验证码。',!!f.code);$('code').focus();}
+  else if(f.stage==='preparing_sms')message('正在向源平台申请短信验证码，请稍候…');
+  else if(f.stage==='authenticating')message('正在验证短信验证码…');
+  else if(f.stage==='verifying')message('登录态已加密暂存，正在核对演示品牌丙权限。完成后会自动补采，无需再次点击。');
+  else if(f.stage==='verified'){message('授权已保存，服务器将自动补采。你可以关闭本页，稍后查看数据量。');$('password').value='';$('code').value='';$('authorization').open=false;}
+  else if(['failed','expired'].includes(f.stage))message(known[f.code]||'本次授权未完成，请重新尝试。',true);
+ }
+}
+async function refresh(){if(requestBusy)return;try{const r=await fetch('/source-session/status',{redirect:'error'});if(!r.ok)throw Error('STATUS_UNAVAILABLE');render(await r.json());}catch{message('管理登录已过期或连接中断，请重新打开此页面；无需操作本地采集软件。',true);}}
+async function call(action,body){requestBusy=true;try{
+ const r=await fetch('/source-session/'+action,{method:'POST',headers:{'Content-Type':'application/json','X-Source-Action':'1','X-Source-Session':state?.flow?.id||''},body:JSON.stringify(body),redirect:'error'});
+ const data=await r.json();if(!r.ok){if(data.retry_after)smsUntil=Date.now()+data.retry_after*1000;throw Error(data.code||'SOURCE_UNAVAILABLE');}
+ }catch(e){message(known[e.message]||'请求未能完成，请刷新状态后再试。',true);}finally{requestBusy=false;await refresh();}}
+ $('sms').onclick=async()=>{if(requestBusy||!$('account').reportValidity()||!$('password').reportValidity())return;$('sms').disabled=true;message('正在申请验证码…');await call('sms',{account:$('account').value,password:$('password').value,request_id:crypto.randomUUID()});};
+ $('form').onsubmit=async e=>{e.preventDefault();if(requestBusy||!/^\d{4,8}$/.test($('code').value)){message('请填写收到的短信验证码。',true);return;}$('login').disabled=true;const code=$('code').value;$('code').value='';$('password').value='';await call('login',{code,request_id:crypto.randomUUID()});};
+ $('retry').onclick=()=>call('retry',{});$('refresh').onclick=refresh;
+ setInterval(()=>{const n=Math.max(0,Math.ceil((smsUntil-Date.now())/1000));$('sms').textContent=n?n+' 秒后可重发':'发送验证码';if(state)$('sms').disabled=requestBusy||state.flow?.busy||n>0||state.collection?.status==='collecting';},1000);
+ setInterval(()=>{if(document.visibilityState==='visible')refresh();},2000);refresh();
+</script></body></html>

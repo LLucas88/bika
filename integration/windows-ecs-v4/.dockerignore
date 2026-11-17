@@ -1,0 +1,13 @@
+__pycache__
+.pytest_cache
+*.pyc
+*.sqlite
+*.dpapi
+*.xlsx
+deploy/cloud/secrets
+deploy/cloud/registration.json
+deploy/cloud/*.log
+*.tar
+*.tar.gz
+*.log
+registration.json

@@ -1,0 +1,6 @@
+services:
+  tests:
+    entrypoint: [python, api_table_test_bootstrap.py]
+    volumes:
+      - ../../.local/api-survey-20261028/validated-raw.json.validated-table.json:/input/api.json:ro
+      - ../../.local/api-all-daily-20261028/api-datasets.json:/input/api-all.json:ro

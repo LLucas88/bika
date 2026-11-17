@@ -1,0 +1,256 @@
+name: atlas-bi-production
+services:
+  migrate:
+    image: ${BI_PYTHON_IMAGE:?set digest-pinned BI_PYTHON_IMAGE}
+    command: ["python", "scripts/migrate.py"]
+    environment:
+      ADMIN_DSN: ${BI_MIGRATION_ADMIN_DSN:?provide through the deployment secret injector}
+      MIGRATION_DATABASE_URL: ${BI_MIGRATION_DATABASE_URL:?provide through the deployment secret injector}
+      MIGRATOR_PASSWORD: ${BI_MIGRATOR_PASSWORD:?provide through the deployment secret injector}
+      BI_API_PASSWORD: ${BI_API_PASSWORD:?provide through the deployment secret injector}
+      BI_PLATFORM_ADMIN_PASSWORD: ${BI_PLATFORM_ADMIN_PASSWORD:?provide through the deployment secret injector}
+      BI_SYNC_WORKER_PASSWORD: ${BI_SYNC_WORKER_PASSWORD:?provide through the deployment secret injector}
+      BI_EXPORT_WORKER_PASSWORD: ${BI_EXPORT_WORKER_PASSWORD:?provide through the deployment secret injector}
+      BI_CONNECTOR_ADMIN_PASSWORD: ${BI_CONNECTOR_ADMIN_PASSWORD:?provide through the deployment secret injector}
+      BI_IDENTITY_PASSWORD: ${BI_IDENTITY_PASSWORD:?provide through the deployment secret injector}
+      BI_PROVISIONER_PASSWORD: ${BI_PROVISIONER_PASSWORD:?provide through the deployment secret injector}
+      BI_SCHEDULER_PASSWORD: ${BI_SCHEDULER_PASSWORD:?provide through the deployment secret injector}
+      BI_MONITOR_PASSWORD: ${BI_MONITOR_PASSWORD:-}
+    restart: "no"
+    read_only: true
+    tmpfs: ["/tmp:size=64m,noexec,nosuid,nodev"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    networks: [backend]
+
+  api:
+    image: ${BI_PYTHON_IMAGE:?set digest-pinned BI_PYTHON_IMAGE}
+    command: ["uvicorn", "main:app", "--app-dir", "apps/api", "--host", "0.0.0.0", "--port", "8000", "--no-proxy-headers", "--no-access-log"]
+    environment:
+      SERVICE_NAME: api
+      EXPORT_STORAGE_PATH: /var/lib/bi-exports
+      METRICS_TOKEN: ${BI_TENANT_METRICS_TOKEN:-}
+      EXPECTED_DB_LOGIN: bi_api_login
+      DATABASE_URL: ${BI_API_DATABASE_URL:?provide through the deployment secret injector}
+      IDENTITY_DATABASE_URL: ${BI_IDENTITY_DATABASE_URL:?provide through the deployment secret injector}
+      REDIS_URL: ${BI_REDIS_URL:?provide TLS Redis URL through the deployment secret injector}
+      SESSION_REDIS_URL: ${BI_TENANT_SESSION_REDIS_URL:?provide TLS Redis URL through the deployment secret injector}
+      APP_ORIGIN: ${BI_TENANT_PUBLIC_ORIGIN:?set tenant HTTPS origin including port 18443}
+      OIDC_ISSUER: ${BI_TENANT_OIDC_ISSUER:?set tenant OIDC issuer}
+      OIDC_INTERNAL_URL: ${BI_TENANT_OIDC_INTERNAL_URL:?set tenant OIDC internal URL}
+      OIDC_CLIENT_ID: ${BI_TENANT_OIDC_CLIENT_ID:?set tenant OIDC client id}
+      OIDC_CLIENT_SECRET: ${BI_TENANT_OIDC_CLIENT_SECRET:?provide through the deployment secret injector}
+    volumes:
+      - type: bind
+        source: ${BI_EXPORT_STORAGE_DIR:?private persistent export path required}
+        target: /var/lib/bi-exports
+        read_only: true
+        bind: {create_host_path: false}
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 20s
+    restart: unless-stopped
+    read_only: true
+    tmpfs: ["/tmp:size=64m,noexec,nosuid,nodev"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    networks: [backend]
+
+  platform-api:
+    image: ${BI_PYTHON_IMAGE:?set digest-pinned BI_PYTHON_IMAGE}
+    command: ["uvicorn", "main:app", "--app-dir", "apps/platform-api", "--host", "0.0.0.0", "--port", "8000", "--no-proxy-headers", "--no-access-log"]
+    environment:
+      SERVICE_NAME: platform-api
+      METRICS_TOKEN: ${BI_PLATFORM_METRICS_TOKEN:-}
+      EXPECTED_DB_LOGIN: bi_platform_admin_login
+      DATABASE_URL: ${BI_PLATFORM_DATABASE_URL:?provide through the deployment secret injector}
+      IDENTITY_DATABASE_URL: ${BI_IDENTITY_DATABASE_URL:?provide through the deployment secret injector}
+      CONNECTOR_DATABASE_URL: ${BI_CONNECTOR_DATABASE_URL:?provide through the deployment secret injector}
+      SESSION_REDIS_URL: ${BI_PLATFORM_SESSION_REDIS_URL:?provide TLS Redis URL through the deployment secret injector}
+      SOURCE_REGISTRY_PATH: /run/bi-sources/registry.json
+      APP_ORIGIN: ${BI_PLATFORM_PUBLIC_ORIGIN:?set platform HTTPS origin including port 19443}
+      OIDC_ISSUER: ${BI_PLATFORM_OIDC_ISSUER:?set platform OIDC issuer}
+      OIDC_INTERNAL_URL: ${BI_PLATFORM_OIDC_INTERNAL_URL:?set platform OIDC internal URL}
+      OIDC_CLIENT_ID: ${BI_PLATFORM_OIDC_CLIENT_ID:?set platform OIDC client id}
+      OIDC_CLIENT_SECRET: ${BI_PLATFORM_OIDC_CLIENT_SECRET:?provide through the deployment secret injector}
+    volumes:
+      - ${BI_SOURCE_REGISTRY_DIR:?approved source registry directory required}:/run/bi-sources:ro
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 20s
+    restart: unless-stopped
+    read_only: true
+    tmpfs: ["/tmp:size=64m,noexec,nosuid,nodev"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    networks: [backend]
+
+  web:
+    image: ${BI_WEB_IMAGE:?set digest-pinned BI_WEB_IMAGE}
+    environment:
+      NODE_ENV: production
+      API_INTERNAL_ORIGIN: http://api:8000
+      PLATFORM_API_INTERNAL_ORIGIN: http://platform-api:8000
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 20s
+    restart: unless-stopped
+    read_only: true
+    tmpfs: ["/tmp:size=64m,noexec,nosuid,nodev"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    networks: [backend]
+
+  scheduler:
+    image: ${BI_PYTHON_IMAGE:?set digest-pinned BI_PYTHON_IMAGE}
+    command: ["python", "apps/scheduler/main.py"]
+    environment:
+      SERVICE_NAME: scheduler
+      EXPECTED_DB_LOGIN: bi_scheduler_login
+      DATABASE_URL: ${BI_SCHEDULER_DATABASE_URL:?provide through the deployment secret injector}
+      REDIS_URL: ${BI_REDIS_URL:?provide TLS Redis URL through the deployment secret injector}
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "python", "scripts/check-worker.py"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 45s
+    restart: unless-stopped
+    read_only: true
+    tmpfs: ["/tmp:size=64m,noexec,nosuid,nodev"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    deploy:
+      resources: {limits: {cpus: "0.50", memory: 512M}}
+    networks: [backend]
+
+  sync-worker:
+    image: ${BI_PYTHON_IMAGE:?set digest-pinned BI_PYTHON_IMAGE}
+    command: ["python", "apps/sync-worker/main.py"]
+    environment:
+      SERVICE_NAME: sync-worker
+      SOURCE_REGISTRY_PATH: /run/bi-sources/registry.json
+      EXPECTED_DB_LOGIN: bi_sync_worker_login
+      DATABASE_URL: ${BI_SYNC_WORKER_DATABASE_URL:?provide through the deployment secret injector}
+      REDIS_URL: ${BI_REDIS_URL:?provide TLS Redis URL through the deployment secret injector}
+    volumes:
+      - ${BI_SOURCE_REGISTRY_DIR:?approved source registry directory required}:/run/bi-sources:ro
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "python", "scripts/check-worker.py"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 45s
+    restart: unless-stopped
+    read_only: true
+    tmpfs: ["/tmp:size=128m,noexec,nosuid,nodev"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    deploy:
+      resources: {limits: {cpus: "2.00", memory: 2G}}
+    networks: [backend]
+
+  export-worker:
+    image: ${BI_PYTHON_IMAGE:?set digest-pinned BI_PYTHON_IMAGE}
+    command: ["python", "apps/export-worker/main.py"]
+    environment:
+      SERVICE_NAME: export-worker
+      EXPECTED_DB_LOGIN: bi_export_worker_login
+      DATABASE_URL: ${BI_EXPORT_WORKER_DATABASE_URL:?provide through the deployment secret injector}
+      REDIS_URL: ${BI_REDIS_URL:?provide TLS Redis URL through the deployment secret injector}
+      EXPORT_STORAGE_PATH: /var/lib/bi-exports
+    volumes:
+      - type: bind
+        source: ${BI_EXPORT_STORAGE_DIR:?private persistent export path required}
+        target: /var/lib/bi-exports
+        read_only: false
+        bind: {create_host_path: false}
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "python", "scripts/check-worker.py"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 45s
+    restart: unless-stopped
+    read_only: true
+    tmpfs: ["/tmp:size=256m,noexec,nosuid,nodev"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    deploy:
+      resources: {limits: {cpus: "1.00", memory: 1G}}
+    networks: [backend]
+
+  operations-monitor:
+    profiles: [monitoring]
+    image: ${BI_PYTHON_IMAGE:?set digest-pinned BI_PYTHON_IMAGE}
+    command: ["uvicorn", "main:app", "--app-dir", "apps/operations-monitor", "--host", "0.0.0.0", "--port", "8000", "--no-access-log", "--no-proxy-headers"]
+    environment:
+      DATABASE_URL: ${BI_MONITOR_DATABASE_URL:-}
+      REDIS_URL: ${BI_MONITOR_REDIS_URL:-}
+      METRICS_TOKEN: ${BI_OPERATIONS_METRICS_TOKEN:-}
+      BACKUP_STATE_PATH: /run/bi-backup/backup.json
+    volumes:
+      - type: bind
+        source: ${BI_BACKUP_EVIDENCE_DIR:-./private-backup-evidence}
+        target: /run/bi-backup
+        read_only: true
+        bind: {create_host_path: false}
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/live')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+    read_only: true
+    tmpfs: ["/tmp:size=16m,noexec,nosuid,nodev"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    deploy:
+      resources: {limits: {cpus: "0.50", memory: 256M}}
+    networks: [backend]
+
+  caddy:
+    image: ${BI_CADDY_IMAGE:?set digest-pinned BI_CADDY_IMAGE}
+    ports: ["${BI_PRIVATE_BIND_IP:?set Linux ECS private IPv4}:18080:8080"]
+    volumes:
+      - ../caddy/Caddyfile.production:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      api: {condition: service_healthy}
+      platform-api: {condition: service_healthy}
+      web: {condition: service_healthy}
+    restart: unless-stopped
+    read_only: true
+    tmpfs: ["/tmp:size=64m,noexec,nosuid,nodev"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    cap_add: ["NET_BIND_SERVICE"]
+    networks: [backend]
+
+networks:
+  backend: {}
+volumes:
+  caddy_data: {}
+  caddy_config: {}

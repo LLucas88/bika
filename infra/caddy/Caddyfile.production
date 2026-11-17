@@ -1,0 +1,44 @@
+:8080 {
+	encode zstd gzip
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+	@tenant_entry header X-BI-Entry tenant
+	handle @tenant_entry {
+		handle /internal/* {
+			respond 404
+		}
+		handle /api/platform/* {
+			respond 404
+		}
+		@tenant_api path /api/v1/* /auth/* /health*
+		handle @tenant_api {
+			reverse_proxy api:8000
+		}
+		handle {
+			reverse_proxy web:3000
+		}
+	}
+	@platform_entry header X-BI-Entry platform
+	handle @platform_entry {
+		handle /internal/* {
+			respond 404
+		}
+		@platform_api path /api/platform/v1/* /auth/* /health*
+		handle @platform_api {
+			reverse_proxy platform-api:8000
+		}
+		handle /api/* {
+			respond 404
+		}
+		handle {
+			reverse_proxy web:3000
+		}
+	}
+	handle {
+		respond 421
+	}
+}

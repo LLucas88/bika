@@ -1,0 +1,60 @@
+name: P0-P6 security gates
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: pip install -c requirements.lock '.[test]'
+      - run: python tests/check_spec.py
+      - run: python -m ruff check core apps scripts tests migrations
+      - run: python -m pytest tests/test_p6_production_profile.py tests/test_p6_preflight.py tests/test_p6_allowlist.py tests/test_p6_observability.py -q
+      - run: python -m pytest tests/test_http.py tests/test_oidc.py tests/test_p1_routes.py -q
+      - run: npm ci
+      - run: python -m pytest tests/test_p6_release_gates.py tests/test_p6_data_gate.py -q
+      - run: python scripts/export-openapi.py && npm run contracts:types
+      - run: git diff --exit-code -- packages/contracts
+      - run: npm run typecheck && npm run format:check && npm run build
+      - run: docker compose -f compose.test.yaml -f compose.sources-test.yaml build tests
+      - run: docker compose -f compose.test.yaml -f compose.sources-test.yaml run --rm tests
+      - run: python scripts/verify-p6-export-mount.py --python-image bi-v3-test-tests
+      - name: Validate operational alert rules
+        run: |
+          docker run --rm --network none --entrypoint /bin/promtool -v "$PWD/infra/monitoring:/workspace/infra/monitoring:ro" -v "$PWD/tests/monitoring:/workspace/tests/monitoring:ro" prom/prometheus@sha256:29c1e0b48ad816750245dea3d65ac3ce57dda30547e67b1e9a5176e2953cc4dc test rules /workspace/tests/monitoring/operations.test.yaml
+      - name: Verify logical test-database restore and restored RLS
+        run: |
+          docker compose -f compose.test.yaml exec -T postgres sh -c 'pg_dump -U postgres -Fc -f /tmp/p6.dump bi_v3_test && createdb -U postgres bi_p6_restore && pg_restore -U postgres --exit-on-error -d bi_p6_restore /tmp/p6.dump'
+          docker compose -f compose.test.yaml -f compose.sources-test.yaml run --rm --no-deps tests python scripts/verify-p6-restore.py
+      - name: Verify private ingress with real Caddy
+        run: |
+          docker pull caddy:2.11.7-alpine
+          python scripts/verify-p6-ingress.py --caddy-image "$(docker image inspect caddy:2.11.7-alpine --format '{{.Id}}')" --python-image bi-v3-test-tests
+      - name: Release this runner's completed database test fixtures
+        run: docker compose -f compose.test.yaml -f compose.sources-test.yaml down -v --remove-orphans
+      - run: python scripts/init-env.py && docker compose up --build -d --wait --wait-timeout 240
+      - run: python scripts/setup-keycloak.py && python scripts/provision-local.py
+      - run: npx playwright install --with-deps chromium && npm run test:e2e
+      - run: node scripts/smoke-p1.cjs
+      - run: python scripts/check-session-isolation.py
+      - name: Release this runner's main fixture before isolated acceptance
+        run: docker compose down -v --remove-orphans
+      - name: Mandatory authenticated browser acceptance in isolated services
+        run: python scripts/verify-p6-browser.py --python-image bi-v3-python:local --web-image bi-saas-v3-web --test-image bi-v3-test-tests
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: real-data-browser-evidence
+          path: .local/p6-data-browser-report.json
+      - if: always()
+        run: |
+          docker compose -f compose.test.yaml -f compose.sources-test.yaml down -v
+          if [ -f .env ]; then docker compose down; fi

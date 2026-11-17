@@ -1,0 +1,86 @@
+name: Private image candidates, scan and signature (no deployment)
+on:
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Full source SHA with successful P0-P6 CI
+        required: true
+        type: string
+      import_release:
+        description: Private import prerelease containing old-images.tar.gz (not production)
+        required: true
+        type: string
+      import_sha256:
+        description: SHA256 of approved original image archive
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  candidates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: read
+      actions: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/install-supply-tools.py
+      - name: Registry login and private original archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IMPORT_RELEASE: ${{ inputs.import_release }}
+        run: |
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          gh release download "$IMPORT_RELEASE" --pattern old-images.tar.gz --dir import-input
+      - name: Build scan and publish quarantine candidates
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          IMPORT_SHA256: ${{ inputs.import_sha256 }}
+        run: python scripts/supply_chain.py build
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: candidate-scans
+          path: supply-evidence/
+      - if: always()
+        run: docker logout ghcr.io
+  signatures:
+    needs: candidates
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: candidate-scans
+          path: supply-evidence/
+      - run: python scripts/install-supply-tools.py
+      - name: Registry login
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+      - run: python scripts/supply_chain.py sign
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: signed-candidates
+          path: supply-evidence/
+      - name: Block production approval on vulnerability or signature failure
+        run: python scripts/supply_chain.py gate
+      - if: always()
+        run: docker logout ghcr.io

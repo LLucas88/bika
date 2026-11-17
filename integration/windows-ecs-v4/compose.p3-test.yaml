@@ -1,0 +1,28 @@
+name: bi-v4-p3-tests
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: bi_v4_worker_tests
+      POSTGRES_PASSWORD: disposable-p3-admin
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U postgres -d bi_v4_worker_tests']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  tests:
+    image: bi-v4-receiver:p2-20261023
+    user: "0:0"
+    working_dir: /app
+    entrypoint: [python, worker_test_bootstrap.py]
+    environment:
+      V4_MIGRATION_URL: postgresql+psycopg://postgres:disposable-p3-admin@postgres/bi_v4_worker_tests
+      V4_WORKER_TEST_ADMIN: postgresql://postgres:disposable-p3-admin@postgres/bi_v4_worker_tests
+      V4_WORKER_DSN: postgresql://bi_v4_worker:disposable-p3-worker@postgres/bi_v4_worker_tests
+      V4_REAL_SAMPLE: /input/sample.xlsx
+    volumes:
+      - .:/app:ro
+      - ${V4_REAL_SAMPLE_PATH}:/input/sample.xlsx:ro
+    depends_on:
+      postgres: {condition: service_healthy}

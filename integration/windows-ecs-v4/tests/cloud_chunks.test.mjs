@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {groups,mergeChunks} from '../cloud_chunks.mjs';
+import fs from 'node:fs';
+const contract=[{section:'a',tab:'b',title:'c',headers:['h']},{section:'a',tab:'d',title:'e',headers:['h']}];
+const dataset=t=>({...t,status:'complete',rows:[['1.23456789']],sourceColumns:[],rowMetadata:[{total:false}]});
+const chunk=t=>({schema_version:1,test_only:true,brand_name:'演示品牌丙',captured_at:'2026-10-29T00:00:00Z',datasets:t.map(dataset)});
+test('bounded fresh browser groups preserve each tab once',()=>assert.deepEqual(groups([...contract,contract[0]],1),[['a|b'],['a|d']]));
+test('real contract uses 17 bounded groups with a fresh competitor browser',()=>{
+ const tables=JSON.parse(fs.readFileSync(new URL('../quark-all-contract.json',import.meta.url))).tables;
+ const plan=groups(tables);assert.equal(plan.length,17);
+ assert(plan.every(g=>g.length>=1&&g.length<=2));
+ assert.deepEqual(plan.find(g=>g.includes('TRUST1.0诊断|竞对运营效率')),['TRUST1.0诊断|竞对运营效率']);
+ assert.deepEqual(plan.flat(),[...new Set(tables.map(t=>t.section+'|'+t.tab))]);
+});
+test('all chunks merge without rounding source values',()=>{const out=mergeChunks(contract,contract.map(t=>chunk([t])),'2026-10-29T01:00:00Z');assert.equal(out.datasets.length,2);assert.equal(out.datasets[0].rows[0][0],'1.23456789');assert.equal(out.test_only,true);});
+test('missing tables fail closed',()=>assert.throws(()=>mergeChunks(contract,[chunk([contract[0]])])));
+test('duplicate tables fail closed',()=>assert.throws(()=>mergeChunks(contract,[chunk([contract[0],contract[0]])])));
+test('unapproved brand and non-test input fail closed',()=>{for(const change of [{brand_name:'other'},{test_only:false}])assert.throws(()=>mergeChunks(contract,[{...chunk(contract),...change}]))});
+test('changed headers and failed table fail closed',()=>{for(const change of [{headers:['wrong']},{status:'empty'}]){const c=chunk(contract);Object.assign(c.datasets[0],change);assert.throws(()=>mergeChunks(contract,[c]));}});

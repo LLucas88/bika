@@ -1,0 +1,47 @@
+# Reviewed template for the EXISTING Windows ECS Caddyfile.
+# Keep the existing Stable Cloud IP site and :80/:443 listeners unchanged.
+# This fragment adds independent public BI origins on the same IP. Caddy's
+# existing IP certificate may be reused; validate both new ports with TLS before
+# accepting traffic. Do not add certificate or secret material to this file.
+
+https://{$BI_PUBLIC_IP}:18443 {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+	reverse_proxy {$BI_UPSTREAM_PRIVATE_ADDR}:18080 {
+		header_up X-BI-Entry tenant
+		header_up X-Forwarded-For {remote_host}
+		header_up X-Forwarded-Proto https
+		header_up X-Forwarded-Host {hostport}
+		header_up -CF-Connecting-IP
+		header_up -Forwarded
+	}
+}
+
+https://{$BI_PUBLIC_IP}:19443 {
+	@platform_outside_allowlist not remote_ip {$BI_PLATFORM_ALLOWED_CIDRS}
+	handle @platform_outside_allowlist {
+		respond 403
+	}
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy no-referrer
+		-Server
+	}
+	reverse_proxy {$BI_UPSTREAM_PRIVATE_ADDR}:18080 {
+		header_up X-BI-Entry platform
+		header_up X-Forwarded-For {remote_host}
+		header_up X-Forwarded-Proto https
+		header_up X-Forwarded-Host {hostport}
+		header_up -CF-Connecting-IP
+		header_up -Forwarded
+	}
+}

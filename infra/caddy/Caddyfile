@@ -1,0 +1,71 @@
+{
+    default_sni 127.0.0.1
+    auto_https disable_redirects
+}
+
+:80 {
+    encode gzip zstd
+    header {
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        Referrer-Policy same-origin
+        -Server
+    }
+    handle /api/platform/* {
+        respond 404
+    }
+    handle /access {
+        redir https://localhost:19443/access 302
+    }
+    handle /health* {
+        reverse_proxy api:8000
+    }
+    handle /api/v1/* {
+        reverse_proxy api:8000
+    }
+    handle {
+        reverse_proxy web:3000
+    }
+}
+
+https://localhost:19443 {
+    tls internal
+    header {
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        Referrer-Policy no-referrer
+    }
+    handle /api/platform/* {
+        respond 404
+    }
+    @api path /api/v1/* /auth/* /health*
+    handle @api {
+        reverse_proxy api:8000
+    }
+    handle {
+        reverse_proxy web:3000
+    }
+}
+
+https://127.0.0.1:19444 {
+    tls internal
+    header {
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        Referrer-Policy no-referrer
+    }
+    @platform path /api/platform/v1/* /auth/* /health*
+    handle @platform {
+        reverse_proxy platform-api:8000
+    }
+    handle /api/* {
+        respond 404
+    }
+    handle / {
+        redir /access 302
+    }
+    handle {
+        reverse_proxy web:3000
+    }
+}
+

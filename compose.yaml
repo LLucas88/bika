@@ -1,0 +1,377 @@
+name: bi-saas-v3
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: bi_v3
+      POSTGRES_PASSWORD: ${V3_PG_PASSWORD:?Run scripts/init-env.py}
+    volumes:
+    - v3_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U postgres -d bi_v3
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+  redis:
+    image: redis:7-alpine
+    command:
+    - redis-server
+    - --appendonly
+    - 'yes'
+    volumes:
+    - v3_redis_data:/data
+    healthcheck:
+      test:
+      - CMD
+      - redis-cli
+      - ping
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+  migrate:
+    build: &id001
+      context: .
+      dockerfile: infra/python.Dockerfile
+      target: runtime
+    image: bi-v3-python:local
+    init: true
+    security_opt: &id002
+    - no-new-privileges:true
+    command:
+    - python
+    - scripts/migrate.py
+    environment:
+      ADMIN_DSN: postgresql://postgres:${V3_PG_PASSWORD:?Initialize .env}@postgres/bi_v3
+      MIGRATION_DATABASE_URL: postgresql+psycopg://bi_migrator:${V3_MIGRATOR_PASSWORD:?Initialize
+        .env}@postgres/bi_v3
+      MIGRATOR_PASSWORD: ${V3_MIGRATOR_PASSWORD:?Initialize .env}
+      BI_API_PASSWORD: ${V3_BI_API_PASSWORD:?Initialize .env}
+      BI_PLATFORM_ADMIN_PASSWORD: ${V3_BI_PLATFORM_ADMIN_PASSWORD:?Initialize .env}
+      BI_SYNC_WORKER_PASSWORD: ${V3_BI_SYNC_WORKER_PASSWORD:?Initialize .env}
+      BI_EXPORT_WORKER_PASSWORD: ${V3_BI_EXPORT_WORKER_PASSWORD:?Initialize .env}
+      BI_CONNECTOR_ADMIN_PASSWORD: ${V3_BI_CONNECTOR_ADMIN_PASSWORD:?Initialize .env}
+      BI_IDENTITY_PASSWORD: ${V3_BI_IDENTITY_PASSWORD:?Initialize .env}
+      BI_PROVISIONER_PASSWORD: ${V3_BI_PROVISIONER_PASSWORD:?Initialize .env}
+      BI_SCHEDULER_PASSWORD: ${V3_BI_SCHEDULER_PASSWORD:?Initialize .env}
+      BI_MONITOR_PASSWORD: ${V3_BI_MONITOR_PASSWORD:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: 'no'
+  api:
+    build: *id001
+    image: bi-v3-python:local
+    init: true
+    security_opt: *id002
+    command:
+    - uvicorn
+    - main:app
+    - --app-dir
+    - apps/api
+    - --host
+    - 0.0.0.0
+    - --port
+    - '8000'
+    - --no-proxy-headers
+    - --no-access-log
+    environment:
+      SERVICE_NAME: api
+      EXPECTED_DB_LOGIN: bi_api_login
+      DATABASE_URL: postgresql+psycopg://bi_api_login:${V3_BI_API_PASSWORD:?Initialize
+        .env}@postgres/bi_v3
+      REDIS_URL: redis://redis:6379/0
+      APP_ORIGIN: https://localhost:19443
+      IDENTITY_DATABASE_URL: postgresql+psycopg://bi_identity_login:${V3_BI_IDENTITY_PASSWORD:?Initialize
+        .env}@postgres/bi_v3
+      OIDC_ISSUER: http://localhost:18081/realms/bi-local
+      OIDC_INTERNAL_URL: http://keycloak:8080/realms/bi-local
+      OIDC_CLIENT_ID: bi-tenant
+      OIDC_CLIENT_SECRET: ${V3_OIDC_TENANT_SECRET:?Initialize P1 secrets}
+      SESSION_REDIS_URL: redis://:${V3_TENANT_SESSION_PASSWORD:?Initialize P1 secrets}@tenant-sessions:6379/0
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      tenant-sessions:
+        condition: service_healthy
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://localhost:8000/health')
+      interval: 10s
+      timeout: 6s
+      retries: 12
+      start_period: 15s
+    restart: unless-stopped
+    networks:
+    - default
+    - tenant_session_net
+    volumes:
+    - v3_exports:/var/lib/bi-exports
+  platform-api:
+    build: *id001
+    image: bi-v3-python:local
+    init: true
+    security_opt: *id002
+    command:
+    - uvicorn
+    - main:app
+    - --app-dir
+    - apps/platform-api
+    - --host
+    - 0.0.0.0
+    - --port
+    - '8000'
+    - --no-proxy-headers
+    - --no-access-log
+    environment:
+      SERVICE_NAME: platform-api
+      CONNECTOR_DATABASE_URL: postgresql+psycopg://bi_connector_admin_login:${V3_BI_CONNECTOR_ADMIN_PASSWORD:?Initialize .env}@postgres/bi_v3
+      SOURCE_REGISTRY_PATH: /run/bi-sources/registry.json
+      EXPECTED_DB_LOGIN: bi_platform_admin_login
+      DATABASE_URL: postgresql+psycopg://bi_platform_admin_login:${V3_BI_PLATFORM_ADMIN_PASSWORD:?Initialize
+        .env}@postgres/bi_v3
+      REDIS_URL: redis://redis:6379/0
+      APP_ORIGIN: https://127.0.0.1:19444
+      IDENTITY_DATABASE_URL: postgresql+psycopg://bi_identity_login:${V3_BI_IDENTITY_PASSWORD:?Initialize
+        .env}@postgres/bi_v3
+      OIDC_ISSUER: http://localhost:18081/realms/bi-local
+      OIDC_INTERNAL_URL: http://keycloak:8080/realms/bi-local
+      OIDC_CLIENT_ID: bi-platform
+      OIDC_CLIENT_SECRET: ${V3_OIDC_PLATFORM_SECRET:?Initialize P1 secrets}
+      SESSION_REDIS_URL: redis://:${V3_PLATFORM_SESSION_PASSWORD:?Initialize P1 secrets}@platform-sessions:6379/0
+    volumes:
+    - ./.local/sources:/run/bi-sources:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      platform-sessions:
+        condition: service_healthy
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://localhost:8000/health')
+      interval: 10s
+      timeout: 6s
+      retries: 12
+      start_period: 15s
+    restart: unless-stopped
+    networks:
+    - default
+    - platform_session_net
+  scheduler:
+    build: *id001
+    image: bi-v3-python:local
+    init: true
+    security_opt: *id002
+    command:
+    - python
+    - apps/scheduler/main.py
+    environment:
+      SERVICE_NAME: scheduler
+      EXPECTED_DB_LOGIN: bi_scheduler_login
+      DATABASE_URL: postgresql+psycopg://bi_scheduler_login:${V3_BI_SCHEDULER_PASSWORD:?Initialize
+        .env}@postgres/bi_v3
+      REDIS_URL: redis://redis:6379/0
+      APP_ORIGIN: ${V3_APP_ORIGIN:-http://localhost:18080}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - scripts/check-worker.py
+      interval: 10s
+      timeout: 6s
+      retries: 12
+      start_period: 15s
+    restart: unless-stopped
+  sync-worker:
+    build: *id001
+    image: bi-v3-python:local
+    init: true
+    security_opt: *id002
+    command:
+    - python
+    - apps/sync-worker/main.py
+    environment:
+      SERVICE_NAME: sync-worker
+      SOURCE_REGISTRY_PATH: /run/bi-sources/registry.json
+      EXPECTED_DB_LOGIN: bi_sync_worker_login
+      DATABASE_URL: postgresql+psycopg://bi_sync_worker_login:${V3_BI_SYNC_WORKER_PASSWORD:?Initialize
+        .env}@postgres/bi_v3
+      REDIS_URL: redis://redis:6379/0
+      APP_ORIGIN: ${V3_APP_ORIGIN:-http://localhost:18080}
+    volumes:
+    - ./.local/sources:/run/bi-sources:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - scripts/check-worker.py
+      interval: 10s
+      timeout: 6s
+      retries: 12
+      start_period: 15s
+    restart: unless-stopped
+  export-worker:
+    build: *id001
+    image: bi-v3-python:local
+    init: true
+    security_opt: *id002
+    command:
+    - python
+    - apps/export-worker/main.py
+    environment:
+      SERVICE_NAME: export-worker
+      EXPECTED_DB_LOGIN: bi_export_worker_login
+      DATABASE_URL: postgresql+psycopg://bi_export_worker_login:${V3_BI_EXPORT_WORKER_PASSWORD:?Initialize
+        .env}@postgres/bi_v3
+      REDIS_URL: redis://redis:6379/0
+      APP_ORIGIN: ${V3_APP_ORIGIN:-http://localhost:18080}
+      EXPORT_STORAGE_PATH: /var/lib/bi-exports
+    volumes:
+    - v3_exports:/var/lib/bi-exports
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - scripts/check-worker.py
+      interval: 10s
+      timeout: 6s
+      retries: 12
+      start_period: 15s
+    restart: unless-stopped
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    healthcheck:
+      test:
+      - CMD
+      - node
+      - -e
+      - fetch('http://localhost:3000').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))
+      interval: 10s
+      timeout: 5s
+      retries: 15
+    init: true
+    restart: unless-stopped
+    security_opt:
+    - no-new-privileges:true
+  caddy:
+    image: caddy:2-alpine
+    ports:
+    - 127.0.0.1:${V3_HTTP_PORT:-18080}:80
+    - 127.0.0.1:19443:19443
+    - 127.0.0.1:19444:19444
+    volumes:
+    - ./infra/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+    - v3_caddy_data:/data
+    depends_on:
+      api:
+        condition: service_healthy
+      web:
+        condition: service_healthy
+    restart: unless-stopped
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.7.3
+    command:
+    - start-dev
+    - --hostname=http://localhost:18081
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: bootstrap
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${V3_KEYCLOAK_ADMIN_PASSWORD:?Initialize P1 secrets}
+    ports:
+    - 127.0.0.1:18081:8080
+    volumes:
+    - v3_keycloak_data:/opt/keycloak/data
+    restart: unless-stopped
+  provision:
+    image: bi-v3-python:local
+    profiles:
+    - tools
+    command:
+    - python
+    - scripts/provision.py
+    environment:
+      PROVISION_DATABASE_URL: postgresql+psycopg://bi_provisioner_login:${V3_BI_PROVISIONER_PASSWORD:?Initialize
+        .env}@postgres/bi_v3
+      IDENTITY_DATABASE_URL: postgresql+psycopg://bi_identity_login:${V3_BI_IDENTITY_PASSWORD:?Initialize
+        .env}@postgres/bi_v3
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    stdin_open: true
+  tenant-sessions:
+    image: redis:7-alpine
+    command:
+    - sh
+    - -c
+    - exec redis-server --requirepass "$$REDIS_PASSWORD" --save "" --appendonly no
+    environment:
+      REDIS_PASSWORD: ${V3_TENANT_SESSION_PASSWORD:?Initialize P1 secrets}
+    networks:
+    - tenant_session_net
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - redis-cli -a "$$REDIS_PASSWORD" ping 2>/dev/null | grep -q PONG
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  platform-sessions:
+    image: redis:7-alpine
+    command:
+    - sh
+    - -c
+    - exec redis-server --requirepass "$$REDIS_PASSWORD" --save "" --appendonly no
+    environment:
+      REDIS_PASSWORD: ${V3_PLATFORM_SESSION_PASSWORD:?Initialize P1 secrets}
+    networks:
+    - platform_session_net
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - redis-cli -a "$$REDIS_PASSWORD" ping 2>/dev/null | grep -q PONG
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  v3_postgres_data: {}
+  v3_redis_data: {}
+  v3_keycloak_data: {}
+  v3_caddy_data: {}
+  v3_exports: {}
+networks:
+  default: {}
+  tenant_session_net:
+    internal: true
+  platform_session_net:
+    internal: true

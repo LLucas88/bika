@@ -1,0 +1,44 @@
+# Initial operational thresholds, not production SLAs. Notifications are not configured here.
+groups:
+  - name: bi-operations
+    rules:
+      - alert: BIMonitorDown
+        expr: up{job="bi-operations"} == 0 or absent(up{job="bi-operations"})
+        for: 2m
+        labels: {severity: warning}
+      - alert: BIMonitorSourceUnavailable
+        expr: bi_monitor_source_up{job="bi-operations"} == 0
+        for: 2m
+        labels: {severity: warning}
+      - alert: BISyncOverdue
+        expr: bi_pipeline_success_overdue{job="bi-operations"} > 0 or bi_pipeline_success_unknown{job="bi-operations"} > 0
+        for: 5m
+        labels: {severity: warning}
+      - alert: BIWatermarkUnknown
+        expr: bi_pipeline_watermark_unknown{job="bi-operations"} > 0
+        for: 5m
+        labels: {severity: warning}
+      - alert: BIDataLag
+        expr: bi_source_data_lag_max_seconds{job="bi-operations"} > 3600
+        for: 10m
+        labels: {severity: warning}
+      - alert: BIQueueWait
+        expr: bi_jobs_oldest_wait_seconds{job="bi-operations"} > 1800
+        for: 5m
+        labels: {severity: warning}
+      - alert: BIQuarantineOpen
+        expr: bi_quarantine_open_rows{job="bi-operations"} > 0 or bi_unrouted_open_events{job="bi-operations"} > 0
+        for: 5m
+        labels: {severity: warning}
+      - alert: BIBackupDrillFailed
+        expr: bi_backup_drill_status{job="bi-operations",state="failed"} == 1
+        for: 1m
+        labels: {severity: warning}
+      - alert: BIBackupDrillStale
+        expr: bi_backup_drill_verification_age_seconds{job="bi-operations"} > 86400
+        for: 5m
+        labels: {severity: warning}
+      - alert: BIBackupDrillStuck
+        expr: bi_backup_drill_attempt_age_seconds{job="bi-operations"} > 1800 and on(job,instance) bi_backup_drill_status{job="bi-operations",state="running"} == 1
+        for: 5m
+        labels: {severity: warning}

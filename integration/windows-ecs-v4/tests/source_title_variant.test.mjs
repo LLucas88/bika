@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {mergeChunks} from '../cloud_chunks.mjs';
+const t=JSON.parse(fs.readFileSync(new URL('../quark-all-contract.json',import.meta.url))).tables.find(t=>t.tab==='分城市分时段热销菜品');
+const d={section:t.section,tab:t.tab,title:'近14天统计数据',headers:t.headers,status:'complete'};
+const chunk=ds=>({schema_version:1,test_only:true,brand_name:'演示品牌丙',datasets:ds});
+test('verified source title is accepted and preserved',()=>assert.equal(mergeChunks([t],[chunk([d])]).datasets[0].title,d.title));
+test('unknown title and changed headers remain rejected',()=>{for(const change of [{title:'近7天统计数据'},{headers:t.headers.slice(1)}])assert.throws(()=>mergeChunks([t],[chunk([{...d,...change}])]))});
+test('old and new titles cannot double count a report',()=>assert.throws(()=>mergeChunks([t],[chunk([d,{...d,title:t.title}])])));

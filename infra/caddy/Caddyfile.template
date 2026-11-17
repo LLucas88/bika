@@ -1,0 +1,11 @@
+# 生产域名需要具备正确 DNS、证书挑战访问路径和网络防火墙。
+# 该文件是架构模板，P0 由 Codex 按实际域名与前端登录设计完善。
+{$BI_DOMAIN} {
+    encode zstd gzip
+    handle /api/v1/* {
+        reverse_proxy api:8000
+    }
+    handle {
+        reverse_proxy web:3000
+    }
+}

@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "approval": "synthetic-examples-not-approved-for-production",
+  "brands": [
+    {"source_id":"900001","name":"演示品牌甲","ids":["900001","9000001"],"source_names":["演示品牌甲","演示品牌甲门店"]},
+    {"source_id":"900002","name":"演示品牌乙","ids":["900002"],"source_names":["演示品牌乙"]},
+    {"source_id":"9000003","name":"演示品牌丙","ids":["9000003","90000003"],"source_names":["演示品牌丙","演示品牌丙门店"]},
+    {"source_id":"900004","name":"演示品牌丁","ids":["900004"],"source_names":["演示品牌丁","演示品牌丁全国"]}
+  ]
+}

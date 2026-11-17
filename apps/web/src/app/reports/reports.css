@@ -1,0 +1,581 @@
+.xy-shell {
+  --xy-orange: #ff5b22;
+  --xy-purple: #697dff;
+  min-height: 100vh;
+  background: #f2f2f2;
+  color: rgba(0, 0, 0, 0.85);
+  font:
+    14px -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "Microsoft YaHei",
+    sans-serif;
+}
+.xy-shell a {
+  color: inherit;
+  text-decoration: none;
+}
+.xy-shell button,
+.xy-shell select,
+.xy-shell input {
+  font-family: inherit;
+  font-size: 12px;
+  border: 1px solid #d9d9d9;
+  background: white;
+  color: rgba(0, 0, 0, 0.65);
+  border-radius: 2px;
+}
+.xy-shell button {
+  padding: 4px 15px;
+  min-height: 28px;
+}
+.xy-shell button:hover {
+  color: #697dff;
+  border-color: #697dff;
+}
+.xy-shell button:disabled {
+  color: #ccc;
+  cursor: not-allowed;
+  border-color: #eee;
+}
+.xy-shell input:focus-visible,
+.xy-shell button:focus-visible,
+.xy-shell a:focus-visible {
+  outline: 2px solid #697dff;
+  outline-offset: 2px;
+}
+.xy-sidebar {
+  width: 208px;
+  position: fixed;
+  inset: 0 auto 0 0;
+  background: white;
+  border-right: 1px solid #e5e5e5;
+  z-index: 30;
+}
+.xy-logo {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px;
+  font-size: 18px;
+}
+.xy-logo > span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(130deg, #ff4f12, #ff9500);
+  color: white;
+  border-radius: 7px;
+  font-weight: 700;
+  font-size: 22px;
+}
+.xy-menu-search {
+  width: calc(100% - 30px);
+  height: 32px;
+  margin: 10px 15px 15px;
+  padding: 0 10px;
+}
+.xy-sidebar nav {
+  padding: 0 8px;
+}
+.xy-center-title {
+  height: 45px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  color: var(--xy-orange);
+}
+.xy-center-title > span {
+  margin-left: auto;
+}
+.xy-sidebar nav > a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 3px;
+}
+.xy-sidebar nav > a:hover {
+  background: #fafafa;
+}
+.xy-sidebar .xy-current {
+  color: var(--xy-orange);
+  background: #fff6ef;
+  padding-left: 36px;
+  margin-bottom: 8px;
+}
+.xy-sidebar .xy-section-active {
+  color: var(--xy-orange);
+}
+.xy-settings {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  border-top: 1px solid #eee;
+  padding: 10px 16px;
+  text-align: left;
+}
+.xy-account {
+  position: relative;
+}
+.xy-account-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  min-width: 260px;
+  max-width: 320px;
+  padding: 18px;
+  background: white;
+  border: 1px solid #eee;
+  box-shadow: 0 8px 24px #00000014;
+  z-index: 50;
+  overflow-wrap: anywhere;
+}
+.xy-account-menu p {
+  margin: 12px 0;
+}
+.xy-account-menu button,
+.xy-account-menu a {
+  margin-right: 12px;
+}
+.xy-main {
+  margin-left: 208px;
+}
+.xy-topbar {
+  height: 56px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: white;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 0 24px;
+}
+.xy-topbar > div {
+  margin-left: auto;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+.xy-test-tag {
+  color: #a7651f;
+  background: #fff8ed;
+  border: 1px solid #f4dfbf;
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-size: 12px;
+}
+.xy-content {
+  padding: 12px;
+}
+.xy-brand-filter {
+  position: sticky;
+  top: 56px;
+  z-index: 15;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 15px 10px;
+  background: white;
+  min-height: 54px;
+  border-bottom: 1px solid #f5f5f5;
+}
+.xy-brand-filter label {
+  color: #929292;
+  font-size: 12px;
+}
+.xy-brand-filter select {
+  width: 160px;
+  height: 28px;
+  margin-left: 6px;
+  padding: 0 10px;
+}
+.xy-brand-filter > span {
+  margin-left: auto;
+  font-size: 12px;
+  color: #929292;
+}
+.xy-shell .xy-primary {
+  background: var(--xy-purple);
+  border-color: var(--xy-purple);
+  color: white;
+}
+.xy-notice {
+  margin-top: 12px;
+  background: white;
+  min-height: 100px;
+  padding: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex-direction: column;
+}
+.xy-notice b {
+  font-size: 18px;
+}
+.xy-notice span {
+  font-size: 13px;
+  color: #666;
+}
+.xy-notice small {
+  color: #a4773f;
+  font-size: 12px;
+}
+.xy-report {
+  margin-top: 12px;
+  background: white;
+  scroll-margin-top: 124px;
+  min-width: 0;
+}
+.xy-tabline {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  margin: 0 20px;
+  border-bottom: 1px solid #eee;
+  gap: 24px;
+}
+.xy-tabline h2 {
+  font-size: 14px;
+  margin: 0;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.xy-tabline [role="tablist"] {
+  display: flex;
+  gap: 24px;
+  overflow: auto;
+}
+.xy-tabline button[role="tab"] {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: 15px 0 10px;
+  white-space: nowrap;
+  font-size: 13px;
+  color: #111;
+}
+.xy-tabline button[aria-selected="true"] {
+  border-bottom-color: #697dff;
+}
+.xy-tablebody {
+  padding: 28px 42px 22px;
+}
+.xy-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+.xy-toolbar h3 {
+  font-size: 14px;
+  margin: 0;
+  font-weight: 600;
+}
+.xy-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #999;
+  flex-wrap: wrap;
+}
+.xy-controls input {
+  width: 125px;
+  height: 28px;
+  padding: 3px 7px;
+}
+.xy-controls label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.xy-columns {
+  position: relative;
+}
+.xy-columnmenu {
+  position: absolute;
+  right: 0;
+  top: 32px;
+  z-index: 12;
+  background: white;
+  border: 1px solid #ddd;
+  box-shadow: 0 4px 15px #0002;
+  width: 280px;
+  max-height: 350px;
+  overflow: auto;
+  padding: 14px;
+  color: #444;
+}
+.xy-columnmenu label {
+  display: flex;
+  gap: 8px;
+  padding: 6px 0;
+}
+.xy-columnmenu input {
+  width: 14px;
+  height: 14px;
+}
+.xy-table-scroll {
+  width: 100%;
+  overflow: auto;
+  max-height: 580px;
+}
+.xy-table-scroll table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 12px;
+  color: #555;
+}
+.xy-table-scroll th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: white;
+  border-bottom: 1px solid #c8cfdf;
+  white-space: nowrap;
+  text-align: left;
+  padding: 0 10px;
+  height: 32px;
+  color: #111;
+}
+.xy-table-scroll th button {
+  padding: 0;
+  background: none;
+  border: 0;
+  font-weight: 600;
+  color: #111;
+  text-align: left;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.xy-sort {
+  color: #bfbfbf;
+  font-size: 10px;
+  margin-left: 5px;
+}
+.xy-table-scroll td {
+  height: 32px;
+  padding: 7px 12px;
+  white-space: nowrap;
+  max-width: 400px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border: 0;
+}
+.xy-table-scroll tbody tr:nth-child(even) {
+  background: #f6f7f9;
+}
+.xy-table-scroll tbody tr:hover {
+  background: #edf5ff;
+}
+.xy-number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.xy-pagination {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  font-size: 12px;
+  color: #777;
+}
+.xy-pagination button {
+  border: 0;
+  padding: 0 4px;
+  min-height: 24px;
+  font-size: 18px;
+}
+.xy-pagination select {
+  width: 62px;
+  height: 24px;
+  padding-left: 8px;
+}
+.xy-pagination label {
+  margin-left: 12px;
+}
+.xy-page-number {
+  border: 1px solid #697dff;
+  color: #697dff;
+  border-radius: 3px;
+  min-width: 24px;
+  text-align: center;
+  line-height: 23px;
+}
+.xy-empty,
+.xy-loading {
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  color: #999;
+  font-size: 13px;
+}
+.xy-empty strong {
+  color: #bc6b39;
+}
+.xy-error {
+  padding: 20px;
+  color: #a63821;
+  background: #fff1ed;
+}
+.xy-footer {
+  text-align: center;
+  color: #aaa;
+  font-size: 11px;
+  padding: 24px;
+}
+@media (max-width: 900px) {
+  .xy-sidebar {
+    width: 160px;
+  }
+  .xy-main {
+    margin-left: 160px;
+  }
+  .xy-tablebody {
+    padding: 20px;
+  }
+  .xy-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .xy-tabline {
+    gap: 16px;
+  }
+  .xy-topbar {
+    padding: 0 14px;
+    gap: 12px;
+  }
+  .xy-topbar > div {
+    gap: 8px;
+  }
+  .xy-notice {
+    padding: 16px;
+  }
+}
+@media (max-width: 600px) {
+  .xy-sidebar {
+    width: 112px;
+  }
+  .xy-main {
+    margin-left: 112px;
+  }
+  .xy-logo {
+    font-size: 12px;
+    padding: 0 10px;
+    gap: 5px;
+  }
+  .xy-logo > span {
+    width: 25px;
+    height: 25px;
+  }
+  .xy-sidebar nav > a {
+    padding: 10px;
+    font-size: 12px;
+  }
+  .xy-menu-search {
+    margin: 8px;
+    width: calc(100% - 16px);
+  }
+  .xy-topbar > span:nth-child(2),
+  .xy-test-tag,
+  .xy-brand-filter > span {
+    display: none;
+  }
+  .xy-brand-filter {
+    flex-wrap: wrap;
+  }
+  .xy-brand-filter select {
+    width: 100px;
+  }
+  .xy-content {
+    padding: 6px;
+  }
+  .xy-tabline {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 12px 0;
+    gap: 4px;
+  }
+  .xy-tabline [role="tablist"] {
+    max-width: 100%;
+    gap: 16px;
+  }
+  .xy-tablebody {
+    padding: 12px;
+  }
+  .xy-pagination {
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+}
+
+.xy-view-switch {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.xy-view-switch [aria-pressed="true"] {
+  color: #697dff;
+  border-color: #697dff;
+  background: #f3f5ff;
+}
+.xy-analysis-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.xy-analysis-controls label {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  font-size: 12px;
+  color: #666;
+}
+.xy-analysis-controls select {
+  max-width: 210px;
+  height: 30px;
+}
+.xy-analysis-controls input {
+  height: 30px;
+  padding: 4px;
+}
+.xy-analysis-caption {
+  font-size: 12px;
+  color: #888;
+  margin: 14px 0;
+  line-height: 1.8;
+}
+.xy-board-list {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+.xy-board-link {
+  display: block;
+  padding: 15px;
+  font-size: 12px;
+  color: #697dff !important;
+}
+.xy-analysis {
+  border-bottom: 1px solid #eee;
+  padding: 12px 0 20px;
+  min-width: 0;
+}

@@ -1,0 +1,486 @@
+/* Dense workspace: source reference at 100% browser zoom. Wallboard is separate. */
+.bk-shell,
+.bk-drawer {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", Arial,
+    sans-serif;
+  font-size: 14px;
+}
+.bk-shell {
+  grid-template-columns: 260px minmax(0, 1fr);
+}
+.bk-shell > .bk-main {
+  zoom: 0.8;
+}
+.bk-brand-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.bk-filter .bk-brand-select select {
+  appearance: none;
+  margin-right: 0;
+  padding-right: 32px;
+}
+.bk-brand-chevron {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  right: 14px;
+  top: 50%;
+  border-right: 1.5px solid #666;
+  border-bottom: 1.5px solid #666;
+  transform: translateY(-50%) rotate(45deg);
+  pointer-events: none;
+}
+.bk-sidebar {
+  padding: 0 10px;
+}
+.bk-logo {
+  height: 74px;
+  padding-left: 15px;
+}
+.bk-logo img {
+  width: 120px;
+  height: auto;
+}
+.bk-sidebar nav .bk-nav-toggle,
+.bk-sidebar nav .bk-nav-nested .bk-nav-toggle {
+  height: 48px;
+  font-size: 14px;
+  font-weight: 400;
+  color: #262626;
+  background: transparent;
+}
+.bk-sidebar nav .bk-nav-nested .bk-nav-toggle[aria-current="page"],
+.bk-sidebar nav a[aria-current="location"] {
+  color: #006aff;
+  background: #edf4ff;
+}
+.bk-sidebar nav a,
+.bk-sidebar .bk-nav-unavailable,
+.bk-sidebar .bk-nav-sub,
+.bk-sidebar a[href*="/screen"] {
+  font-size: 14px;
+  height: 42px;
+  padding: 11px 32px;
+}
+.bk-sidebar .bk-topic-links {
+  margin-left: 32px;
+  padding-bottom: 8px;
+}
+.bk-sidebar .bk-topic-links a {
+  height: 36px;
+  padding: 8px 14px;
+}
+.bk-sidebar .bk-topic-links a:hover {
+  background: #f5f5f5;
+  color: #262626;
+}
+.bk-sidebar .bk-topic-links a[aria-current="location"]:hover {
+  color: #006aff;
+  background: #edf4ff;
+}
+.bk-shell .bk-topbar {
+  height: 70px;
+  padding: 0 24px;
+  font-size: 16px;
+}
+.bk-shell .xy-account > button {
+  font-size: 14px;
+  width: 108px;
+  height: 34px;
+}
+.bk-content {
+  padding: 16px 15px 20px;
+}
+.bk-filter {
+  min-height: 56px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  gap: 8px;
+}
+.bk-filter label {
+  font-size: 14px;
+  gap: 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.bk-filter select {
+  font-size: 14px;
+  width: 200px;
+  height: 34px;
+  margin-right: 4px;
+}
+.bk-filter .bk-export {
+  margin-right: 0;
+  margin-left: auto;
+}
+.bk-shell button,
+.bk-shell select {
+  font-size: 14px;
+}
+.bk-business-panel {
+  min-height: 0;
+  border-radius: 2px;
+  margin-bottom: 16px;
+}
+.bk-tabline {
+  height: 58px;
+  margin: 0 20px;
+  gap: 24px;
+}
+.bk-tabline h2 {
+  font-size: 16px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.bk-tabline [role="tablist"] {
+  gap: 24px;
+  scrollbar-width: thin;
+}
+.bk-tabline [role="tab"] {
+  font-size: 14px;
+  white-space: nowrap;
+}
+.bk-tablebody {
+  padding: 16px 20px 0;
+}
+.bk-toolbar {
+  margin: 0 0 14px;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.bk-toolbar h3 {
+  font-size: 16px;
+  white-space: nowrap;
+}
+.bk-table-controls {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.bk-date-label {
+  font-size: 14px;
+  margin-right: 0;
+}
+.bk-shell .bk-range-trigger {
+  width: 310px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 12px;
+  font-size: 14px;
+  color: #737373;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.bk-shell .bk-tablebody th {
+  height: 38px;
+  padding: 0 12px;
+  font-size: 14px;
+}
+.bk-shell .bk-tablebody td {
+  height: 38px;
+  padding: 0 12px;
+  font-size: 14px;
+}
+.bk-shell .bk-tablebody th:nth-child(n) {
+  min-width: 105px;
+}
+.bk-shell .bk-tablebody th:nth-child(n + 4) {
+  min-width: 130px;
+}
+.bk-shell .bk-tablebody > .bk-table-scroll {
+  height: 456px;
+  max-height: 456px;
+}
+.bk-shell
+  .bk-business-panel:not([id="section-经营"])
+  .bk-tablebody
+  > .bk-table-scroll {
+  height: auto;
+}
+.bk-pagination {
+  height: 60px;
+  gap: 10px;
+  font-size: 12px;
+}
+.bk-drawer th,
+.bk-drawer td {
+  font-size: 14px;
+}
+.bk-drawer-head .bk-analysis-month {
+  font-size: 14px;
+  width: 115px;
+  height: 32px;
+  padding: 4px;
+}
+.bk-change {
+  white-space: normal;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.bk-change[data-status="available"] {
+  color: #385572;
+}
+.bk-change[data-direction="up"] {
+  color: #dc2626;
+}
+.bk-change[data-direction="down"] {
+  color: #15803d;
+}
+.bk-metric-grid small {
+  width: 100%;
+  text-align: center;
+  line-height: 18px;
+}
+.bk-metric-grid strong {
+  flex-shrink: 0;
+  min-height: 34px;
+}
+.bk-branches p > small {
+  text-align: center;
+  width: auto;
+  flex-shrink: 0;
+}
+.bk-branches p {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 96px;
+  gap: 8px;
+  padding: 0 8px;
+}
+.bk-branches p .bk-step-icon {
+  width: 36px;
+}
+.bk-branches p > span:nth-child(2) {
+  padding-left: 8px;
+  font-size: 14px;
+}
+.bk-flow-unit small {
+  display: block;
+  text-align: center;
+}
+.bk-ranking td:nth-last-child(-n + 2),
+.bk-ranking th:nth-last-child(-n + 2) {
+  text-align: center;
+}
+@media (min-width: 700px) {
+  .bk-gmv > div {
+    left: 132px;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .bk-gmv b,
+  .bk-gmv strong,
+  .bk-gmv small {
+    position: static;
+    width: 100%;
+    text-align: center;
+  }
+  .bk-gmv b {
+    line-height: 23px;
+  }
+  .bk-gmv strong {
+    line-height: 33px;
+  }
+  .bk-gmv small {
+    line-height: 17px;
+    white-space: normal;
+  }
+}
+.bk-change[data-status="unavailable"] {
+  color: #8b96a5;
+}
+.bk-range-popup {
+  position: fixed;
+  z-index: 5000;
+  width: 684px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 24px);
+  overflow: auto;
+  background: white;
+  color: #666;
+  border: 1px solid #eee;
+  border-radius: 4px;
+  box-shadow: 0 2px 12px #0003;
+  font:
+    14px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "Microsoft YaHei",
+    sans-serif;
+}
+.bk-range-popup button {
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+  border: 0;
+  background: transparent;
+}
+.bk-range-popup input {
+  font: inherit;
+  color: inherit;
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  outline: none;
+  padding: 8px 10px;
+}
+.bk-range-popup input:focus {
+  box-shadow: inset 0 -2px #7278ff;
+}
+.bk-range-inputs {
+  display: grid;
+  grid-template-columns: 1fr 24px 1fr;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  height: 44px;
+}
+.bk-calendars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.bk-calendar + .bk-calendar {
+  border-left: 1px solid #eee;
+}
+.bk-calendar-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 48px;
+  padding: 0 8px;
+  border-bottom: 1px solid #eee;
+}
+.bk-calendar-head strong {
+  flex: 1;
+  text-align: center;
+  font-weight: 400;
+  color: #333;
+}
+.bk-calendar-head button {
+  width: 22px;
+  height: 30px;
+  color: #999;
+}
+.bk-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  padding: 10px 8px 14px;
+  row-gap: 6px;
+}
+.bk-calendar-grid .bk-weekday {
+  text-align: center;
+  height: 30px;
+  padding-top: 4px;
+}
+.bk-calendar-grid button {
+  height: 30px;
+  margin: 0 1px;
+  border-radius: 2px;
+}
+.bk-calendar-grid button.outside {
+  color: #ccc;
+}
+.bk-calendar-grid button.in-range {
+  background: #f0f2ff;
+}
+.bk-calendar-grid button.today {
+  box-shadow: inset 0 0 0 1px #7378ff;
+  color: #7378ff;
+}
+.bk-calendar-grid button.endpoint {
+  background: #747bff;
+  color: white;
+}
+.bk-calendar-grid button:hover {
+  background: #e5e8ff;
+  color: #555;
+}
+.bk-range-popup button:focus-visible {
+  outline: 2px solid #747bff;
+  outline-offset: -2px;
+}
+.bk-range-popup footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px;
+  border-top: 1px solid #eee;
+  font-size: 12px;
+  align-items: center;
+}
+.bk-range-popup footer button {
+  border: 1px solid #747bff;
+  border-radius: 3px;
+  color: #747bff;
+  padding: 2px 6px;
+  background: #f7f7ff;
+}
+.bk-range-error {
+  color: #b42318;
+  padding: 4px 12px;
+}
+@media (max-width: 1100px) {
+  .bk-shell {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+  .bk-filter {
+    flex-wrap: wrap;
+  }
+  .bk-filter label {
+    flex: 1;
+  }
+  .bk-table-controls {
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 700px) {
+  .bk-shell {
+    display: block;
+  }
+  .bk-sidebar {
+    height: auto;
+    min-height: 0;
+    position: relative;
+  }
+  .bk-sidebar nav {
+    display: block;
+  }
+  .bk-logo {
+    height: 60px;
+  }
+  .bk-content {
+    padding: 12px;
+  }
+  .bk-shell .bk-range-trigger {
+    width: min(310px, 100%);
+  }
+  .bk-table-controls {
+    width: 100%;
+  }
+  .bk-drawer-head {
+    height: auto;
+    min-height: 36px;
+  }
+  .bk-drawer-head .bk-analysis-month {
+    width: 95px;
+  }
+}
+@media (max-width: 480px) {
+  .bk-calendars {
+    grid-template-columns: 1fr;
+  }
+  .bk-calendar + .bk-calendar {
+    border-left: 0;
+    border-top: 1px solid #eee;
+  }
+}

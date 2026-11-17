@@ -1,0 +1,5 @@
+services:
+  tests:
+    entrypoint: [python, workbook_test_bootstrap.py]
+    environment:
+      V4_METRICS_DSN: postgresql://bi_v4_metrics:disposable-workbook-metrics@postgres/bi_v4_worker_tests

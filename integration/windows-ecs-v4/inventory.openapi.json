@@ -1,0 +1,302 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "FastAPI",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/v1/data/tenants/{tenant_id}/brands/{brand_id}/inventory": {
+      "get": {
+        "summary": "Query",
+        "operationId": "query_v1_data_tenants__tenant_id__brands__brand_id__inventory_get",
+        "parameters": [
+          {
+            "name": "tenant_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Tenant Id"
+            }
+          },
+          {
+            "name": "brand_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Brand Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InventoryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CollectionRecord": {
+        "properties": {
+          "batch_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Batch Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "received",
+              "processing",
+              "succeeded",
+              "failed",
+              "quarantined"
+            ],
+            "title": "Status"
+          },
+          "captured_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Captured At"
+          },
+          "received_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Received At"
+          },
+          "processed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Processed At"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "batch_id",
+          "status",
+          "captured_at",
+          "received_at",
+          "processed_at",
+          "error_code"
+        ],
+        "title": "CollectionRecord"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "InventoryResponse": {
+        "properties": {
+          "test_only": {
+            "type": "boolean",
+            "const": true,
+            "title": "Test Only"
+          },
+          "storage_mode": {
+            "type": "string",
+            "const": "immutable_workbook_snapshots",
+            "title": "Storage Mode"
+          },
+          "brand_count": {
+            "type": "integer",
+            "title": "Brand Count"
+          },
+          "latest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LatestSnapshot"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "snapshots": {
+            "type": "integer",
+            "title": "Snapshots"
+          },
+          "stored_rows": {
+            "type": "integer",
+            "title": "Stored Rows"
+          },
+          "sheets": {
+            "items": {
+              "$ref": "#/components/schemas/SheetCount"
+            },
+            "type": "array",
+            "title": "Sheets"
+          },
+          "records": {
+            "items": {
+              "$ref": "#/components/schemas/CollectionRecord"
+            },
+            "type": "array",
+            "title": "Records"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "test_only",
+          "storage_mode",
+          "brand_count",
+          "latest",
+          "snapshots",
+          "stored_rows",
+          "sheets",
+          "records",
+          "warnings"
+        ],
+        "title": "InventoryResponse"
+      },
+      "LatestSnapshot": {
+        "properties": {
+          "batch_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Batch Id"
+          },
+          "captured_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Captured At"
+          },
+          "business_rows": {
+            "type": "integer",
+            "title": "Business Rows"
+          },
+          "sheet_count": {
+            "type": "integer",
+            "title": "Sheet Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "batch_id",
+          "captured_at",
+          "business_rows",
+          "sheet_count"
+        ],
+        "title": "LatestSnapshot"
+      },
+      "SheetCount": {
+        "properties": {
+          "sheet_name": {
+            "type": "string",
+            "title": "Sheet Name"
+          },
+          "row_count": {
+            "type": "integer",
+            "title": "Row Count"
+          },
+          "is_metadata": {
+            "type": "boolean",
+            "title": "Is Metadata"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sheet_name",
+          "row_count",
+          "is_metadata"
+        ],
+        "title": "SheetCount"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

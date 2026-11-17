@@ -1,0 +1,62 @@
+# Combine with compose.test.yaml. No production or legacy volumes; no published ports.
+services:
+  source-init:
+    image: ${BI_TEST_IMAGE:-bi-v3-test-tests}
+    user: '0:0'
+    command: [python, tests/sources/bootstrap.py]
+    volumes: [source_fixture:/source-fixture, './tests/sources:/workspace/tests/sources:ro']
+  source-pg:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: synthetic
+      POSTGRES_PASSWORD: disposable-source-admin
+      POSTGRES_HOST_AUTH_METHOD: scram-sha-256
+    command: [postgres, -c, ssl=on, -c, ssl_cert_file=/source-fixture/pg.pem, -c, ssl_key_file=/source-fixture/pg.key]
+    volumes:
+      - source_fixture:/source-fixture:ro
+      - type: volume
+        source: source_fixture
+        target: /docker-entrypoint-initdb.d
+        volume: {subpath: pg-init}
+    tmpfs: [/var/lib/postgresql/data]
+    depends_on: {source-init: {condition: service_completed_successfully}}
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U postgres -d synthetic']
+      interval: 2s
+      retries: 40
+    networks: {sources: {ipv4_address: 192.0.2.11}}
+  source-mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: disposable-source-admin
+      MYSQL_DATABASE: synthetic
+      MYSQL_ROOT_HOST: '%'
+    command: [--ssl-ca=/source-fixture/ca.pem, --ssl-cert=/source-fixture/mysql.pem, --ssl-key=/source-fixture/mysql.key, --require-secure-transport=ON]
+    volumes:
+      - source_fixture:/source-fixture:ro
+      - type: volume
+        source: source_fixture
+        target: /docker-entrypoint-initdb.d
+        volume: {subpath: mysql-init}
+    tmpfs: [/var/lib/mysql]
+    depends_on: {source-init: {condition: service_completed_successfully}}
+    healthcheck:
+      test: [CMD-SHELL, 'mysqladmin ping -h 127.0.0.1 --silent']
+      interval: 3s
+      retries: 60
+    networks: {sources: {ipv4_address: 192.0.2.12}}
+  tests:
+    environment:
+      SOURCE_REGISTRY_PATH: /source-fixture/registry.json
+      CONNECTOR_DATABASE_URL: postgresql+psycopg://bi_connector_admin_login:connector-test-only@postgres/bi_v3_test
+    volumes: [source_fixture:/source-fixture:ro]
+    depends_on:
+      source-pg: {condition: service_healthy}
+      source-mysql: {condition: service_healthy}
+    networks: [default, sources]
+networks:
+  sources:
+    internal: true
+    ipam: {config: [{subnet: 192.0.2.13/24}]}
+volumes:
+  source_fixture:

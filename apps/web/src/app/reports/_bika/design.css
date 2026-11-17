@@ -1,0 +1,6 @@
+/* One ordered entry point shared by both routes. Next production CSS splitting
+   must not load workspace defaults after the approved JSON design overrides. */
+@import "./bika.css";
+@import "./figma-layout.css";
+@import "./workspace.css";
+@import "./json-layout.css";

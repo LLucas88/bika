@@ -1,0 +1,20 @@
+{
+  "status": "BLOCKED_INPUTS_UNKNOWN",
+  "region": "unknown",
+  "windows_ecs_id": "unknown",
+  "windows_private_ip": "unknown",
+  "linux_ecs_id": "unknown",
+  "linux_private_ip": "unknown",
+  "vpc_id": "unknown",
+  "verified_public_ip": "unknown",
+  "platform_vpn_cidrs": [],
+  "tls_certificate_configuration_location": "unknown",
+  "postgres": {"instance_id": "unknown", "version": "unknown", "private_endpoint": "unknown", "database": "unknown", "ca_configuration_location": "unknown", "secret_reference_location": "unknown", "pitr_retention": "unknown"},
+  "redis": {"instance_id": "unknown", "private_endpoint": "unknown", "version": "unknown", "acl_configuration_location": "unknown", "secret_reference_location": "unknown"},
+  "oidc": {"tenant_issuer": "unknown", "tenant_client_id": "unknown", "platform_issuer": "unknown", "platform_client_id": "unknown", "platform_mfa_policy": "unknown", "secret_reference_location": "unknown"},
+  "storage": {"api_type": "unknown", "region": "unknown", "private_bucket": "unknown", "endpoint": "unknown", "iam_reference": "unknown", "retention": "unknown"},
+  "registry_namespace": "unknown",
+  "alert_destination_reference": "unknown",
+  "release_owner": "unknown",
+  "rollback_compatible_image_digest": "unknown"
+}

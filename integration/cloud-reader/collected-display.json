@@ -1,0 +1,3834 @@
+{
+  "version": 1,
+  "reference": "schema-only; source evidence retained locally",
+  "source": "User-provided 20261116 workbook display metadata only; no business records or formulas",
+  "sheets": [
+    {
+      "name": "经营-生意-月度生意",
+      "export_name": "经营-生意-月度生意",
+      "freeze": "C2",
+      "fields": [
+        {
+          "label": "品牌名",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "统计月份",
+          "excel_format": "@",
+          "display": "month"
+        },
+        {
+          "label": "城市数",
+          "excel_format": "@",
+          "display": "text_integer"
+        },
+        {
+          "label": "日均营业门店数",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "日店均曝光PV",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "日店均点击PV",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "当月累计净GMV",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "商补强度",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "日均订单数",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "日均净GMV",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "日均净客单价",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "日店均净G",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "日店均订单数",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "p1",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "p2",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "进店下单转化率",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        }
+      ]
+    },
+    {
+      "name": "经营-城市",
+      "export_name": "经营-城市",
+      "freeze": "C2",
+      "fields": [
+        {
+          "label": "品牌名",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "统计月份",
+          "excel_format": "@",
+          "display": "day"
+        },
+        {
+          "label": "城市",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "日均营业门店数",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "日店均曝光PV",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "日店均点击PV",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "当月累计净GMV",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "日均订单数",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "商补强度",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "日均净GMV",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "日均净客单价",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "日店均净G",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "日店均订单数",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "p1",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "p2",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "进店下单转化率",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        }
+      ]
+    },
+    {
+      "name": "经营-流失竞对-点击后流向竞对明细",
+      "export_name": "经营-流失竞对-点击后流向竞对明细",
+      "freeze": "A2",
+      "fields": [
+        {
+          "label": "点击品牌",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "流向品牌",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "流向菜品",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "排序",
+          "excel_format": "#,##0",
+          "display": "integer"
+        }
+      ]
+    },
+    {
+      "name": "经营-性别年龄段",
+      "export_name": "经营-性别年龄段-近30天统计",
+      "freeze": "C2",
+      "fields": [
+        {
+          "label": "统计日期",
+          "excel_format": "@",
+          "display": "day"
+        },
+        {
+          "label": "品牌ID",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "品牌名",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "人群类型",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "类型名称",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "下单人数",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "下单人数占比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "净笔单价",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "下单频次",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "下单ARPU",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        }
+      ]
+    },
+    {
+      "name": "经营-竞对生意-竞对月度生意-最多5个品牌",
+      "export_name": "经营-竞对生意-竞对月度生意-最多5个品牌",
+      "freeze": "C2",
+      "fields": [
+        {
+          "label": "品牌名",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "竞对品牌",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "统计月份",
+          "excel_format": "@",
+          "display": "month"
+        },
+        {
+          "label": "1.5级品类",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "日均净客单价",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "日均净客单价(月环比)",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "p1",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "p1(月环比)",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "p2",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "p2(月环比)",
+          "excel_format": "@",
+          "display": "text"
+        }
+      ]
+    },
+    {
+      "name": "货品-货品风向标-TOP50货品经营MTD",
+      "export_name": "货品-货品风向标-TOP50货品经营MTD",
+      "freeze": "C2",
+      "fields": [
+        {
+          "label": "用户类型_品牌名",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "用户类型_商品名",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "会员_单商品平均用户实付",
+          "excel_format": "@",
+          "display": "text_decimal2"
+        },
+        {
+          "label": "会员_单商品平均平补",
+          "excel_format": "@",
+          "display": "text_decimal2"
+        },
+        {
+          "label": "会员_单商品平均商补",
+          "excel_format": "@",
+          "display": "text_decimal2"
+        },
+        {
+          "label": "会员_订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "新客_单商品平均用户实付",
+          "excel_format": "@",
+          "display": "text_decimal2"
+        },
+        {
+          "label": "新客_单商品平均平补",
+          "excel_format": "@",
+          "display": "text_decimal2"
+        },
+        {
+          "label": "新客_单商品平均商补",
+          "excel_format": "@",
+          "display": "text_decimal2"
+        },
+        {
+          "label": "新客_订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "老客_单商品平均用户实付",
+          "excel_format": "@",
+          "display": "text_decimal2"
+        },
+        {
+          "label": "老客_单商品平均平补",
+          "excel_format": "@",
+          "display": "text_decimal2"
+        },
+        {
+          "label": "老客_单商品平均商补",
+          "excel_format": "@",
+          "display": "text_decimal2"
+        },
+        {
+          "label": "老客_订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        }
+      ]
+    },
+    {
+      "name": "货品-热销菜品-明细（大于1元）",
+      "export_name": "货品-热销菜品-明细（大于1元）",
+      "freeze": "C2",
+      "fields": [
+        {
+          "label": "统计日期",
+          "excel_format": "@",
+          "display": "day"
+        },
+        {
+          "label": "品牌名",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "品类",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "菜品",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "近30天点击率",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "近30天加购率",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "近30天复购率",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "销售原价",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "近30天交易笔数",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "菜品动销门店数",
+          "excel_format": "@",
+          "display": "text_integer"
+        }
+      ]
+    },
+    {
+      "name": "货品-分时段热销菜品",
+      "export_name": "货品-分时段热销菜品",
+      "freeze": "C2",
+      "fields": [
+        {
+          "label": "统计日期",
+          "excel_format": "@",
+          "display": "day"
+        },
+        {
+          "label": "品牌ID",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "品牌名",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "1.5级品类",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "时段",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "菜品名称",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "商品价格",
+          "excel_format": "@",
+          "display": "text_decimal2"
+        },
+        {
+          "label": "用户实付",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "销量排名",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "销售数量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        }
+      ]
+    },
+    {
+      "name": "货品-分城市分时段热销菜品",
+      "export_name": "货品-分城市分时段热销菜品-近14天统计数据",
+      "freeze": "C2",
+      "fields": [
+        {
+          "label": "统计日期",
+          "excel_format": "@",
+          "display": "day"
+        },
+        {
+          "label": "品牌ID",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "品牌名",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "1.5级品类",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "城市",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "时段",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "菜品名称",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "商品价格",
+          "excel_format": "@",
+          "display": "text_decimal2"
+        },
+        {
+          "label": "用户实付",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "销量排名",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "销售数量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        }
+      ]
+    },
+    {
+      "name": "CRM-品牌月维度",
+      "export_name": "CRM-品牌月维度",
+      "freeze": "C2",
+      "fields": [
+        {
+          "label": "统计月份",
+          "excel_format": "@",
+          "display": "month"
+        },
+        {
+          "label": "品牌ID",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "品牌名",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "绑签饿了么有效门店数",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "CRM门店净G占比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员净G占比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员权益订单占比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "累计会员数",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "入会人数",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "会员月活",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "近180天下单会员数",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "近180天下单用户数",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "会员月累计净G",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "新会员当月下单净G",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "新会员月活",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "新会员当月下单ARPU",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "新会员当月下单频次",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "新会员当月净客单",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "老会员当月下单净G",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "老会员月活",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "老会员当月下单ARPU",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "老会员当月下单频次",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "老会员当月净客单",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "非会员当月下单净G",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "非会员当月下单人数",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "非会员当月下单ARPU",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "非会员当月下单频次",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "非会员当月净客单",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "会员活跃率",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员当月下单ARPU",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "会员当月下单频次",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "会员当月净客单",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        }
+      ]
+    },
+    {
+      "name": "CRM-品牌近60天日维度",
+      "export_name": "CRM-品牌近60天日维度",
+      "freeze": "C2",
+      "fields": [
+        {
+          "label": "统计日期",
+          "excel_format": "@",
+          "display": "day"
+        },
+        {
+          "label": "品牌ID",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "品牌名",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "净G",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "当天入会人数",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "当天入会下单人数",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "当天入会权益订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "当天入会开卡礼订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "当天入会特价菜订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "当天入会会员日订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "非当天入会权益订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "非当天入会开卡礼订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "非当天入会特价菜订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "非当天入会会员日订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "当天入会权益下单人数",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "非当天入会权益下单人数",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "当天入会净客单",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "非当天入会净客单",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "当天会员净客单",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "非会员客单价",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "CRM门店客单",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "会员订单占比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员净G占比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员月活",
+          "excel_format": "#,##0",
+          "display": "integer"
+        }
+      ]
+    },
+    {
+      "name": "CRM-1.5级品类-运营效率",
+      "export_name": "CRM-1.5级品类-运营效率",
+      "freeze": "C2",
+      "fields": [
+        {
+          "label": "统计日期",
+          "excel_format": "@",
+          "display": "month"
+        },
+        {
+          "label": "1.5级品类",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "非会员ARPU",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "非会员频次",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "非会员净客单",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "会员活跃率",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员ARPU",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "会员频次",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "会员净客单",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "会员净G占比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        }
+      ]
+    },
+    {
+      "name": "CRM-品牌X城市",
+      "export_name": "CRM-品牌X城市",
+      "freeze": "C2",
+      "fields": [
+        {
+          "label": "统计月份",
+          "excel_format": "@",
+          "display": "month"
+        },
+        {
+          "label": "品牌ID",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "品牌名",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "1.5级品类",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "城市",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "城市净G品牌内份额",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "用户下单净G",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "用户下单笔数",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "下单用户数",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "会员下单净G",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "会员下单笔数",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "下单会员数",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "复购会员数",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "会员净客单",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "会员频次",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "会员ARPU",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "非会员ARPU",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "会员ARPU差",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "会员复购率",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员净G占比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        }
+      ]
+    },
+    {
+      "name": "CRM-品牌竞对-最多5个品牌",
+      "export_name": "CRM-品牌竞对-最多5个品牌",
+      "freeze": "C2",
+      "fields": [
+        {
+          "label": "统计日期",
+          "excel_format": "@",
+          "display": "day"
+        },
+        {
+          "label": "点击品牌名",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "竞对品牌",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "1.5级品类",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "会员净G占比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "非会员ARPU",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "非会员频次",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "非会员净客单",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "会员ARPU",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "会员频次",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "会员净客单",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "会员活跃率",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        }
+      ]
+    },
+    {
+      "name": "CRM-入会前后价值-只统计入会前后30天内都有消费的品牌老客",
+      "export_name": "CRM-入会前后价值-只统计入会前后30天内都有消费的品牌老客",
+      "freeze": "C2",
+      "fields": [
+        {
+          "label": "入会月份",
+          "excel_format": "@",
+          "display": "month"
+        },
+        {
+          "label": "品牌",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "入会前净客单",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "入会前交易频次",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "入会前ARPU",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "入会前折扣",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "入会后净客单",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "入会后交易频次",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "入会后ARPU",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "入会后折扣",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "入会前商补强度",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "入会后商补强度",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        }
+      ]
+    },
+    {
+      "name": "成长-会员等级明细",
+      "export_name": "成长-会员等级明细",
+      "freeze": "C2",
+      "fields": [
+        {
+          "label": "饿品牌ID",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "饿品牌名",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "业务线",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "会员等级ID",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "等级名称",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "成长值门槛",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "升级赠送积分",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "每消费（元）",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "赠送积分",
+          "excel_format": "#,##0",
+          "display": "integer"
+        }
+      ]
+    },
+    {
+      "name": "成长-会员等级人群消费力",
+      "export_name": "成长-会员等级人群消费力",
+      "freeze": "A2",
+      "fields": [
+        {
+          "label": "",
+          "excel_format": "@",
+          "display": "text"
+        }
+      ]
+    },
+    {
+      "name": "营销-会员特价菜核销明细-月",
+      "export_name": "营销-会员特价菜核销明细-月",
+      "freeze": "C2",
+      "fields": [
+        {
+          "label": "统计月份",
+          "excel_format": "@",
+          "display": "month"
+        },
+        {
+          "label": "品类",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "饿品牌ID",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "品牌名",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "活动类型",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "菜品名",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "核销门店数",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "销售原价",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "会员特价",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "订单数",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "优惠金额",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "核销净G",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "折扣",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        }
+      ]
+    },
+    {
+      "name": "营销-会员特价菜核销明细-日",
+      "export_name": "营销-会员特价菜核销明细-日",
+      "freeze": "C2",
+      "fields": [
+        {
+          "label": "统计日期",
+          "excel_format": "@",
+          "display": "day"
+        },
+        {
+          "label": "品类",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "饿品牌ID",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "饿品牌名",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "菜品",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "原价",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "会员特价",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "活动类型",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "订单数",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "总优惠金额",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "总带动消费",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "菜品折扣",
+          "excel_format": "@",
+          "display": "text"
+        }
+      ]
+    },
+    {
+      "name": "营销-开卡礼核销明细-月",
+      "export_name": "营销-开卡礼核销明细-月",
+      "freeze": "C2",
+      "fields": [
+        {
+          "label": "月份",
+          "excel_format": "@",
+          "display": "month"
+        },
+        {
+          "label": "品类",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "1.5级品类",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "品牌名",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "券名称",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "券类型",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "最低使用金额",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "券优惠金额",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "商品券原价",
+          "excel_format": "@",
+          "display": "text_integer"
+        },
+        {
+          "label": "发券数",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "核券数",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "券核销抵扣金额",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "带动净G",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "券核销率",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "券折扣率",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "券ROI",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        }
+      ]
+    },
+    {
+      "name": "营销-开卡礼核销明细-日",
+      "export_name": "营销-开卡礼核销明细-日",
+      "freeze": "C2",
+      "fields": [
+        {
+          "label": "统计日期",
+          "excel_format": "@",
+          "display": "day"
+        },
+        {
+          "label": "5大品类",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "1.5级品类",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "饿品牌ID",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "CRM品牌ID",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "饿品牌名",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "券名称",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "券类型",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "最低消费金额",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "券优惠金额",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "商品券原价",
+          "excel_format": "@",
+          "display": "text_integer"
+        },
+        {
+          "label": "领券数",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "核销券数",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "核销抵扣金额",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "核销带动净G",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "券核销率",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "券折扣率",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "券ROI",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "单均优惠金额",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        }
+      ]
+    },
+    {
+      "name": "营销-精准营销",
+      "export_name": "营销-精准营销",
+      "freeze": "C2",
+      "fields": [
+        {
+          "label": "品牌id",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "饿了么品牌名称",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "投放计划ID",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "计划名称",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "发券日期",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "计划场景",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "状态",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "投放周期类型",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "创建时间",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "开始时间",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "结束时间",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "创建人",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "人群id",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "活动id",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "券模板ID",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "优惠券模版名称",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "发券量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "核销量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "核销金额分",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "带动金额分",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "核销高笔单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "核销高笔单带动金额",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "核销高笔单金额",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "核销率",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "ROI",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "券面额",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "核销金额元",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "带动金额元",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "笔单",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "核销订单高笔单浓度",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        }
+      ]
+    },
+    {
+      "name": "T1-人群资产占比",
+      "export_name": "T1-人群资产占比",
+      "freeze": "A2",
+      "fields": [
+        {
+          "label": "统计日期",
+          "excel_format": "@",
+          "display": "day"
+        },
+        {
+          "label": "品牌名",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "本月TRUST标签",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "MTD用户规模",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "月同比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "用户占比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        }
+      ]
+    },
+    {
+      "name": "T1-人群运营效率",
+      "export_name": "T1-人群运营效率",
+      "freeze": "C2",
+      "fields": [
+        {
+          "label": "统计日期",
+          "excel_format": "@",
+          "display": "day"
+        },
+        {
+          "label": "品牌名",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "新老客标签",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "上月TRUST标签",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "MTD用户规模",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "MTD用户规模(月同比)",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "MTD下单用户数",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "MTD下单用户数(月同比)",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "MTD交易笔数",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "MTD交易笔数(月同比)",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "MTD净GMV",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "MTD净GMV(月同比)",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "P1",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "P1(月同比)",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "P2",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "P2(月同比)",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "净客单",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "净客单(月同比)",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "下单频次",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "下单频次(月同比)",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "下单ARPU",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "下单ARPU(月同比)",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        }
+      ]
+    },
+    {
+      "name": "T1-品类人群运营效率",
+      "export_name": "T1-品类人群运营效率",
+      "freeze": "C2",
+      "fields": [
+        {
+          "label": "统计日期",
+          "excel_format": "@",
+          "display": "day"
+        },
+        {
+          "label": "1.5级品类",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "新老客标签",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "上月TRUST标签",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "MTD下单用户数占比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "P1",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "P1(月同比)",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "P2",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "P2(月同比)",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "净客单",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "净客单(月同比)",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "下单频次",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "下单频次(月同比)",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "下单ARPU",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "下单ARPU(月同比)",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        }
+      ]
+    },
+    {
+      "name": "T1-竞对运营效率",
+      "export_name": "T1-竞对运营效率",
+      "freeze": "C2",
+      "fields": [
+        {
+          "label": "筛选竞对品牌",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "点击品牌名",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "竞对品牌名",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "统计日期",
+          "excel_format": "@",
+          "display": "day"
+        },
+        {
+          "label": "新老客标签",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "上月TRUST标签",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "MTD下单用户数占比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "P1",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "P1(月同比)",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "P2",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "P2(月同比)",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "净客单",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "净客单(月同比)",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "下单频次",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "下单频次(月同比)",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "下单ARPU",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "下单ARPU(月同比)",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        }
+      ]
+    },
+    {
+      "name": "T1-人群时段-品牌维度",
+      "export_name": "T1-人群时段-品牌维度",
+      "freeze": "C2",
+      "fields": [
+        {
+          "label": "TRUST标签_品牌名",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "TRUST标签_周时段",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "TRUST标签_时段偏好",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "总计_近90天下单人数",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "U首单_近90天下单人数",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "S复购_近90天下单人数",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "T2忠诚_近90天下单人数",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        }
+      ]
+    },
+    {
+      "name": "T1-人群时段-品类维度",
+      "export_name": "T1-人群时段-品类维度",
+      "freeze": "C2",
+      "fields": [
+        {
+          "label": "TRUST标签_1.5级品类",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "TRUST标签_周时段",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "TRUST标签_时段偏好",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "总计_近90天下单人数",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "U首单_近90天下单人数",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "S复购_近90天下单人数",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "T2忠诚_近90天下单人数",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        }
+      ]
+    },
+    {
+      "name": "T1-人群价格带",
+      "export_name": "T1-人群价格带",
+      "freeze": "C2",
+      "fields": [
+        {
+          "label": "品牌名",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "价格带",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "近30天下单人数",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "近30天下单人数",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "近30天下单人数",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "近30天下单人数",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "近30天下单人数",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "近30天下单人数",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "近30天下单人数",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "近30天下单人数",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "近30天下单人数",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "近30天下单人数",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "近30天下单人数",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "近30天下单人数",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "近30天下单人数",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "近30天下单人数",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        }
+      ]
+    },
+    {
+      "name": "T1-人群画像",
+      "export_name": "T1-人群画像",
+      "freeze": "C2",
+      "fields": [
+        {
+          "label": "TRUST标签_品牌名",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "总计_人数",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "R互动_人数",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "S复购_人数",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "T1曝光潜客_人数",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "T2忠诚_人数",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "U首单_人数",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        }
+      ]
+    },
+    {
+      "name": "T2-经营概览-品牌汇总",
+      "export_name": "T2-经营概览-品牌汇总",
+      "freeze": "C2",
+      "fields": [
+        {
+          "label": "记录类型",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "分类_一级品类",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "分类_1.5级品类",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "分类_品牌名",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "全量_净G",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "全量_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "全量_订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "全量_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "全量_25+笔单订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "全量_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "全量_25+笔单浓度",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "全量_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "全量_30+笔单订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "全量_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "全量_30+笔单浓度",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "全量_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "全量_MAC",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "全量_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "全量_频次",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "全量_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "全量_净客单",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "全量_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "新客_净G",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "新客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "新客_订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "新客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "新客_25+笔单订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "新客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "新客_25+笔单浓度",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "新客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "新客_30+笔单订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "新客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "新客_30+笔单浓度",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "新客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "新客_MAC",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "新客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "新客_频次",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "新客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "新客_净客单",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "新客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "老客_净G",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "老客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "老客_订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "老客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "老客_25+笔单订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "老客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "老客_25+笔单浓度",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "老客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "老客_30+笔单订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "老客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "老客_30+笔单浓度",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "老客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "老客_MAC",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "老客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "老客_频次",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "老客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "老客_净客单",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "老客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员_净G",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "会员_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员_订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "会员_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员_25+笔单订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "会员_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员_25+笔单浓度",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员_30+笔单订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "会员_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员_30+笔单浓度",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员_MAC",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "会员_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员_频次",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "会员_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员_净客单",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "会员_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        }
+      ]
+    },
+    {
+      "name": "T2-经营概览-品类环比TOP30",
+      "export_name": "T2-经营概览-品类环比TOP30",
+      "freeze": "C2",
+      "fields": [
+        {
+          "label": "分类_一级品类",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "分类_1.5级品类",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "全量_净G",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "全量_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "全量_订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "全量_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "全量_MAC",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "全量_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "全量_频次",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "全量_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "全量_净客单",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "全量_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "新客_净G",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "新客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "新客_订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "新客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "新客_MAC",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "新客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "新客_频次",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "新客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "新客_净客单",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "新客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "老客_净G",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "老客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "老客_订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "老客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "老客_MAC",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "老客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "老客_频次",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "老客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "老客_净客单",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "老客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员_净G",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "会员_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员_订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "会员_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员_MAC",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "会员_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员_频次",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "会员_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员_净客单",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "会员_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        }
+      ]
+    },
+    {
+      "name": "T2-时段下钻-品牌时段数据",
+      "export_name": "T2-时段下钻-品牌时段数据",
+      "freeze": "C2",
+      "fields": [
+        {
+          "label": "记录类型",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "分类_日期类型",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "分类_品牌ID",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "分类_品牌名",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "分类_时段",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "全量_净G",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "全量_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "全量_订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "全量_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "全量_25+笔单浓度",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "全量_月环比",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "全量_30+笔单浓度",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "全量_月环比",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "全量_MAC",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "全量_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "新客_净G",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "新客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "新客_订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "新客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "新客_25+笔单浓度",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "新客_月环比",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "新客_30+笔单浓度",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "新客_月环比",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "新客_MAC",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "新客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "老客_净G",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "老客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "老客_订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "老客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "老客_25+笔单浓度",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "老客_月环比",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "老客_30+笔单浓度",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "老客_月环比",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "老客_MAC",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "老客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员_净G",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "会员_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员_订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "会员_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员_25+笔单浓度",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员_月环比",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "会员_30+笔单浓度",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员_月环比",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "会员_MAC",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "会员_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        }
+      ]
+    },
+    {
+      "name": "T2-时段下钻-品类环比TOP30",
+      "export_name": "T2-时段下钻-品类环比TOP30",
+      "freeze": "C2",
+      "fields": [
+        {
+          "label": "分类_日期类型",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "分类_1.5级品类",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "分类_时段",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "全量_净G",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "全量_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "全量_订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "全量_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "全量_MAC",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "全量_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "新客_净G",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "新客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "新客_订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "新客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "新客_MAC",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "新客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "老客_净G",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "老客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "老客_订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "老客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "老客_MAC",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "老客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员_净G",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "会员_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员_订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "会员_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员_MAC",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "会员_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        }
+      ]
+    },
+    {
+      "name": "T2-城市下钻-城市比较",
+      "export_name": "T2-城市下钻-城市比较",
+      "freeze": "C2",
+      "fields": [
+        {
+          "label": "记录类型",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "人群分类_城市",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "全量_净G",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "全量_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "全量_订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "全量_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "全量_25+笔单订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "全量_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "全量_25+笔单浓度",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "全量_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "全量_30+笔单订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "全量_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "全量_30+笔单浓度",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "全量_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "全量_MAC",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "全量_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "全量_频次",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "全量_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "全量_净客单",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "全量_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "新客_净G",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "新客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "新客_订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "新客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "新客_25+笔单订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "新客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "新客_25+笔单浓度",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "新客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "新客_30+笔单订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "新客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "新客_30+笔单浓度",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "新客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "新客_MAC",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "新客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "新客_频次",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "新客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "新客_净客单",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "新客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "老客_净G",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "老客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "老客_订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "老客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "老客_25+笔单订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "老客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "老客_25+笔单浓度",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "老客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "老客_30+笔单订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "老客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "老客_30+笔单浓度",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "老客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "老客_MAC",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "老客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "老客_频次",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "老客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "老客_净客单",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "老客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员_净G",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "会员_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员_订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "会员_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员_25+笔单订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "会员_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员_25+笔单浓度",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "会员_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员_30+笔单订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "会员_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员_30+笔单浓度",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "会员_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员_MAC",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "会员_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员_频次",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "会员_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员_净客单",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "会员_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        }
+      ]
+    },
+    {
+      "name": "T2-城市下钻-品类环比TOP30",
+      "export_name": "T2-城市下钻-品类环比TOP30",
+      "freeze": "C2",
+      "fields": [
+        {
+          "label": "人群分类_1.5级品类",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "人群分类_城市",
+          "excel_format": "@",
+          "display": "text"
+        },
+        {
+          "label": "全量_净G",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "全量_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "全量_订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "全量_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "全量_MAC",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "全量_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "全量_频次",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "全量_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "全量_净客单",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "全量_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "新客_净G",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "新客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "新客_订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "新客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "新客_MAC",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "新客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "新客_频次",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "新客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "新客_净客单",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "新客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "老客_净G",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "老客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "老客_订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "老客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "老客_MAC",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "老客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "老客_频次",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "老客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "老客_净客单",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "老客_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员_净G",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "会员_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员_订单量",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "会员_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员_MAC",
+          "excel_format": "#,##0",
+          "display": "integer"
+        },
+        {
+          "label": "会员_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员_频次",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "会员_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        },
+        {
+          "label": "会员_净客单",
+          "excel_format": "#,##0.00",
+          "display": "decimal2"
+        },
+        {
+          "label": "会员_月环比",
+          "excel_format": "0.00%",
+          "display": "percent2"
+        }
+      ]
+    }
+  ]
+}

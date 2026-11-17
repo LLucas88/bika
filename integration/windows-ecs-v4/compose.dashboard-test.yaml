@@ -1,0 +1,3 @@
+services:
+  tests:
+    command: [sh, -c, "python scripts/migrate.py && python -m pytest tests/integration/test_crm_dashboard.py tests/integration/test_crm_oidc_bridge.py tests/integration/test_p1_security.py -q -p no:cacheprovider"]

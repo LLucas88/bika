@@ -1,0 +1,92 @@
+rule_files:
+  - /workspace/infra/monitoring/operations.rules.yaml
+evaluation_interval: 1m
+tests:
+  - name: dependency failures must not look healthy
+    interval: 1m
+    input_series:
+      - series: 'bi_monitor_source_up{job="bi-operations",source="postgresql"}'
+        values: '0+0x10'
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: BIMonitorSourceUnavailable
+        exp_alerts:
+          - exp_labels: {job: bi-operations, source: postgresql, severity: warning}
+  - name: stale sync and missing watermarks
+    interval: 1m
+    input_series:
+      - series: 'bi_pipeline_success_overdue{job="bi-operations"}'
+        values: '1+0x15'
+      - series: 'bi_pipeline_watermark_unknown{job="bi-operations"}'
+        values: '1+0x15'
+      - series: 'bi_source_data_lag_max_seconds{job="bi-operations"}'
+        values: '7200+0x15'
+    alert_rule_test:
+      - eval_time: 12m
+        alertname: BISyncOverdue
+        exp_alerts:
+          - exp_labels: {job: bi-operations, severity: warning}
+      - eval_time: 12m
+        alertname: BIWatermarkUnknown
+        exp_alerts:
+          - exp_labels: {job: bi-operations, severity: warning}
+      - eval_time: 12m
+        alertname: BIDataLag
+        exp_alerts:
+          - exp_labels: {job: bi-operations, severity: warning}
+  - name: queued jobs and quarantine
+    interval: 1m
+    input_series:
+      - series: 'bi_jobs_oldest_wait_seconds{job="bi-operations",queue="sync"}'
+        values: '3600+0x10'
+      - series: 'bi_quarantine_open_rows{job="bi-operations"}'
+        values: '1+0x10'
+    alert_rule_test:
+      - eval_time: 6m
+        alertname: BIQueueWait
+        exp_alerts:
+          - exp_labels: {job: bi-operations, queue: sync, severity: warning}
+      - eval_time: 6m
+        alertname: BIQuarantineOpen
+        exp_alerts:
+          - exp_labels: {job: bi-operations, severity: warning}
+  - name: failed backup remains failed despite old verification
+    interval: 1m
+    input_series:
+      - series: 'bi_backup_drill_status{job="bi-operations",state="failed"}'
+        values: '1+0x10'
+      - series: 'bi_backup_drill_verification_age_seconds{job="bi-operations"}'
+        values: '172800+0x10'
+    alert_rule_test:
+      - eval_time: 6m
+        alertname: BIBackupDrillFailed
+        exp_alerts:
+          - exp_labels: {job: bi-operations, state: failed, severity: warning}
+      - eval_time: 6m
+        alertname: BIBackupDrillStale
+        exp_alerts:
+          - exp_labels: {job: bi-operations, severity: warning}
+  - name: healthy values do not fire
+    interval: 1m
+    input_series:
+      - series: 'up{job="bi-operations"}'
+        values: '1+0x15'
+      - series: 'bi_monitor_source_up{job="bi-operations",source="postgresql"}'
+        values: '1+0x15'
+      - series: 'bi_pipeline_success_overdue{job="bi-operations"}'
+        values: '0+0x15'
+      - series: 'bi_backup_drill_status{job="bi-operations",state="failed"}'
+        values: '0+0x15'
+    alert_rule_test:
+      - {eval_time: 12m, alertname: BIMonitorSourceUnavailable, exp_alerts: []}
+      - {eval_time: 12m, alertname: BISyncOverdue, exp_alerts: []}
+      - {eval_time: 12m, alertname: BIBackupDrillFailed, exp_alerts: []}
+      - {eval_time: 12m, alertname: BIMonitorDown, exp_alerts: []}
+  - name: missing scrape target is not zero
+    interval: 1m
+    input_series: []
+    alert_rule_test:
+      - eval_time: 6m
+        alertname: BIMonitorDown
+        exp_alerts:
+          - exp_labels: {job: bi-operations, severity: warning}

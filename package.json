@@ -1,0 +1,27 @@
+{
+  "name": "bi-saas-v3",
+  "version": "3.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/web",
+    "packages/ui",
+    "packages/contracts"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @bi/web",
+    "build": "npm run build -w @bi/web",
+    "typecheck": "npm run typecheck -w @bi/web",
+    "contracts:types": "openapi-typescript packages/contracts/api.openapi.json -o packages/contracts/api.ts && openapi-typescript packages/contracts/platform-api.openapi.json -o packages/contracts/platform-api.ts",
+    "format:check": "prettier --check apps/web/src packages/ui/src",
+    "test:e2e": "node scripts/smoke-browser.cjs",
+    "test:p5:e2e": "node scripts/p5-browser.e2e.cjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0",
+    "prettier": "^3.6.0",
+    "openapi-typescript": "^7.10.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
