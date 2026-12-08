@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>确认开通两个品牌工作区</title>
+<style>body{font:17px/1.7 system-ui,sans-serif;color:#17314c;max-width:42rem;margin:8vh auto;padding:1rem}button,a{font:inherit}button{padding:.4em 1em}button:disabled{opacity:.6}</style>
+<h1>开通两个品牌工作区</h1>
+<p>示例甲（9000101）和示例乙（9000102）各建一个工作区。沿用示例丙等三个品牌的指定成员，每个工作区仅授予本品牌查询权限。</p>
+<p>首批已核验的轩辕报表分别为 2 张、120 行和 2 张、240 行。</p>
+<a href="/auth/oidc/start">使用平台管理员身份登录并完成 MFA</a>
+<p><button id="confirm" disabled>确认开通这两个工作区</button></p><p role="status" id="message"></p>
+<script>
+const confirmButton = document.getElementById('confirm');
+const message = document.getElementById('message');
+async function start() {
+  const response = await fetch('/auth/session');
+  if (!response.ok) return;
+  const session = await response.json();
+  if (!session.mfa_verified) return;
+  confirmButton.disabled = false;
+  confirmButton.onclick = async () => {
+    confirmButton.disabled = true;
+    try {
+      const result = await fetch('/approve', {method:'POST',headers:{'Content-Type':'application/json','x-csrf-token':session.csrf},
+        body:JSON.stringify({digest:'6b883ad6127072d451875a421dce07b7dc5cbec85ef7ab0fd0575a4903fd15eb'})});
+      message.textContent = result.ok ? '确认已登记，可以关闭本页。' : '确认未成功。请使用平台管理员身份重新完成 MFA 后再试。';
+    } catch { message.textContent = '连接中断。请刷新页面后重试。'; }
+  };
+}
+start().catch(() => { message.textContent = '暂时无法连接身份服务。'; });
+</script></html>
