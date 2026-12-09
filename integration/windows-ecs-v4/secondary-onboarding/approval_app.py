@@ -6,6 +6,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, PlainTextResponse
 from pydantic import BaseModel, ConfigDict
 from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
 
 from core.authz.oidc import install_auth
 from core.authz.identity import authenticated_identity
@@ -42,15 +43,41 @@ def review():
     return FileResponse(Path(__file__).with_name('review.html'))
 
 
-@app.post('/approve')
-def approve(body: Confirmation, request: Request):
+def require_approval_store():
+    try:
+        with engine().connect() as db:
+            ready = db.scalar(text("""SELECT
+                has_column_privilege(current_user, target, 'actor_id', 'INSERT') AND
+                has_column_privilege(current_user, target, 'order_digest', 'INSERT')
+                FROM to_regclass('bi_platform.secondary_workspace_approvals') AS target"""))
+    except SQLAlchemyError as exc:
+        raise HTTPException(503, {'code': 'APPROVAL_STORE_UNAVAILABLE'}) from exc
+    if not ready:
+        raise HTTPException(503, {'code': 'APPROVAL_STORE_PENDING'})
+
+
+def confirmed_identity(request, digest):
     identity = authenticated_identity(request)
     account = platform_identity(identity)
     try:
-        check_confirmation(body.digest, account['platform_role'], identity.mfa_verified,
+        check_confirmation(digest, account['platform_role'], identity.mfa_verified,
                            request.state.session.get('auth_time'), time.time())
     except ValueError as exc:
-        raise HTTPException(403, str(exc)) from exc
+        raise HTTPException(403, {'code': str(exc)}) from exc
+    return identity
+
+
+@app.get('/approval-status')
+def approval_status(request: Request):
+    require_approval_store()
+    confirmed_identity(request, ORDER_SHA)
+    return {'csrf': request.state.session['csrf']}
+
+
+@app.post('/approve')
+def approve(body: Confirmation, request: Request):
+    identity = confirmed_identity(request, body.digest)
+    require_approval_store()
     params = {'actor': identity.user_id, 'digest': ORDER_SHA}
     with engine().begin() as db:
         issued = db.execute(text("""INSERT INTO bi_platform.secondary_workspace_approvals(actor_id,order_digest)

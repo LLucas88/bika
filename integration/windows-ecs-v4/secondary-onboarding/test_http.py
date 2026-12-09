@@ -34,6 +34,18 @@ class ApprovalHttpTest(unittest.TestCase):
         result = self.client.post('/approve', headers={'origin':'https://control.test.invalid'}, json={'digest':ORDER_SHA})
         self.assertEqual(result.status_code, 401)
 
+    def test_pending_store_discourages_relogin(self):
+        with patch('approval_app.engine') as db:
+            db.return_value.connect.return_value.__enter__.return_value.scalar.return_value = None
+            response = self.client.get('/approval-status')
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(response.json()['detail']['code'], 'APPROVAL_STORE_PENDING')
+
+    def test_ready_store_still_needs_session(self):
+        with patch('approval_app.require_approval_store'):
+            response = self.client.get('/approval-status')
+        self.assertEqual(response.status_code, 401)
+
     def test_reject_source_login_client(self):
         with patch.dict('os.environ', OIDC_CLIENT_ID='bi-tenant'):
             settings.cache_clear()
