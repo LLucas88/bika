@@ -1,0 +1,60 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>确认开通两个品牌工作区</title>
+<style>body{font:17px/1.7 system-ui,sans-serif;color:#17314c;max-width:42rem;margin:8vh auto;padding:1rem}button,a{font:inherit}button{padding:.4em 1em}button:disabled{opacity:.6}</style>
+<h1>开通两个品牌工作区</h1>
+<p>示例甲（9000101）和示例乙（9000102）各建一个工作区。沿用示例丙等三个品牌的指定成员，每个工作区仅授予本品牌查询权限。</p>
+<p>首批已核验的轩辕报表分别为 2 张、120 行和 2 张、240 行。</p>
+<a id="login" href="/auth/oidc/start" hidden>使用平台管理员身份登录并完成 MFA</a>
+<p><button id="confirm" disabled>确认开通这两个工作区</button></p><p role="status" id="message">正在检查审批服务和登录状态…</p><noscript>请启用 JavaScript 后刷新此页。</noscript>
+<script>
+const confirmButton = document.getElementById('confirm');
+const message = document.getElementById('message');
+const login = document.getElementById('login');
+let csrf;
+function explain(status, code) {
+  if (code === 'APPROVAL_STORE_PENDING' || status === 404) {
+    return '工作区审批服务待发布，目前无法提交。暂时无需重新登录。';
+  }
+  if (status === 401 || ['PLATFORM_MFA_REQUIRED', 'FRESH_MFA_REQUIRED'].includes(code)) {
+    login.hidden = false;
+    return '当前确认页需要有效的平台登录和近期 MFA。请使用上方链接完成登录。';
+  }
+  if (status === 403) return '当前操作未获授权。请核对平台所有者权限后刷新。';
+  return '审批服务暂时不可用，请稍后刷新。';
+}
+async function refresh() {
+  confirmButton.disabled = true;
+  login.hidden = true;
+  csrf = undefined;
+  try {
+    const response = await fetch('/approval-status', {cache:'no-store'});
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || !data.csrf) {
+      message.textContent = explain(response.status, data.detail?.code);
+      return;
+    }
+    csrf = data.csrf;
+    confirmButton.disabled = false;
+    message.textContent = '平台身份与 MFA 已验证，可以确认开通。';
+  } catch {
+    message.textContent = '暂时无法连接审批服务，请稍后刷新。';
+  }
+}
+confirmButton.onclick = async () => {
+  if (confirmButton.disabled || !csrf) return;
+  confirmButton.disabled = true;
+  try {
+    const result = await fetch('/approve', {method:'POST',headers:{'Content-Type':'application/json','x-csrf-token':csrf},
+      body:JSON.stringify({digest:'6b883ad6127072d451875a421dce07b7dc5cbec85ef7ab0fd0575a4903fd15eb'})});
+    if (result.ok) {
+      message.textContent = '确认已登记，可以关闭本页。';
+    } else {
+      const data = await result.json().catch(() => ({}));
+      message.textContent = explain(result.status, data.detail?.code);
+    }
+  } catch {
+    message.textContent = '未收到提交回执，请先核对审批记录。';
+  }
+};
+window.addEventListener('pageshow', refresh);
+</script></html>

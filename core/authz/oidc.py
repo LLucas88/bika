@@ -133,7 +133,8 @@ def install_auth(app):
         configure_required()
         target = report_return_path(return_to, platform=domain(request) == 'platform')
         r = session_store()
-        ratekey = 'login-rate:' + domain(request) + ':' + digest(request.client.host)
+        peer = request.client.host if request.client else 'local-socket'
+        ratekey = 'login-rate:' + domain(request) + ':' + digest(peer)
         count = r.incr(ratekey)
         if count == 1:
             r.expire(ratekey, 60)
@@ -147,6 +148,8 @@ def install_auth(app):
         params = dict(client_id=settings().oidc_client_id, response_type='code', scope='openid email profile',
                       redirect_uri=settings().app_origin + '/auth/oidc/callback', state=state, nonce=nonce,
                       code_challenge=challenge, code_challenge_method='S256', prompt='login')
+        if getattr(app.state, 'require_fresh_platform_auth', False):
+            params['max_age'] = 0
         response = RedirectResponse(settings().oidc_issuer + '/protocol/openid-connect/auth?' + urlencode(params), 302)
         response.set_cookie(cookie(request) + '_flow', binding, secure=True, httponly=True, samesite='lax', max_age=300)
         return response
@@ -180,6 +183,8 @@ def install_auth(app):
         session = dict(user_id=str(account['id']), email=account['email'], auth_version=account['auth_version'],
                        issuer=claims['iss'], subject=claims['sub'], mfa_verified={'pwd', 'otp'} <= set(claims.get('amr', [])),
                        csrf=csrf, expires=time.time() + ttl, access_token=tokens['access_token'])
+        if getattr(app.state, 'require_fresh_platform_auth', False):
+            session['auth_time'] = claims.get('auth_time')
         if domain(request) == 'tenant' and settings().tenant_session_refresh_enabled and tokens.get('refresh_token'):
             ttl = settings().tenant_session_seconds
             session.update(expires=time.time() + ttl, refresh_token=tokens['refresh_token'],
